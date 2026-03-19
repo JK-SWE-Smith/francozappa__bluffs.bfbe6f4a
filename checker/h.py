@@ -198,7 +198,7 @@ def PERMUTE(inp):
 
     permuted_inp = bytearray()
 
-    permuted_inp.append(inp[8])
+    permuted_inp.append(inp[7])
     permuted_inp.append(inp[11])
     permuted_inp.append(inp[12])
     permuted_inp.append(inp[15])
