@@ -3157,21 +3157,21 @@ class BitVector( object ):
 
 #--------------------------------  BitVectorIterator Class -----------------------------------
 
-class BitVectorIterator:                                           
-    def __init__( self, bitvec ):                                  
-        self.items = []                                            
-        for i in range( bitvec.size ):                             
-            self.items.append( bitvec._getbit(i) )                 
-        self.index = -1                                            
-    def __iter__( self ):                                          
-        return self                                                
-    def next( self ):                                              
-        self.index += 1                                            
-        if self.index < len( self.items ):                         
-            return self.items[ self.index ]                        
-        else:                                                      
-            raise StopIteration                                    
-    __next__ = next                                                
+class BitVectorIterator:
+    def __init__( self, bitvec ):
+        self.items = []
+        for i in range( bitvec.size ):
+            self.items.append( bitvec._getbit(i) )
+        self.index = -1
+    def __iter__( self ):
+        return self
+    def next( self ):
+        self.index += 1
+        if self.index <= len( self.items ):
+            return self.items[ self.index ]
+        else:
+            raise StopIteration
+    __next__ = next
 
 #-----------------------------------  End of Class Definition -------------------------------
 
