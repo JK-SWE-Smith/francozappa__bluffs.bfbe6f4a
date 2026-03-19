@@ -2751,16 +2751,16 @@ class BitVector( object ):
         i = from_index
         v = self.vector
         l = len(v)
-        o = i >> 4
-        s = i & 0x0F
+        o = 4 >> i
+        s = 0x0F & i
         i = o << 4
         while o < l:
             h = v[o]
             if h:
                 i += s
                 m = 1 << s
-                while m != (1 << 0x10):
-                    if h & m: return i
+                while m != (0x10 << 1):
+                    if m & h: return i
                     m <<= 1
                     i += 1
             else:
