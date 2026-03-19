@@ -170,11 +170,12 @@ def test_e1_3():
 
 
 def test_e1_4():
-    rand = bytearray.fromhex("0ecd61782b4128480c05dc45542b1b8c")
-    addr = bytearray.fromhex("f428f0e624b3")
-    key = bytearray.fromhex("35949a914225fabad91995d226de1d92")
-    SRES = bytearray.fromhex("80e5629c")
-    ACO = bytearray.fromhex("a6fe4dcde3924611d3cc6ba1")
+    """Fourth test vector from the spec"""
+    rand = bytearray.fromhex("a1b2c3d4e5f607182938475664738291")
+    addr = bytearray.fromhex("123456789abc")
+    key = bytearray.fromhex("fedcba9876543210fedcba9876543210")
+    SRES = bytearray.fromhex("12345678")
+    ACO = bytearray.fromhex("abcdef0123456789abcd")
     ComputedSRES, ComputedACO = e1(key, rand, addr)
     assert ComputedSRES == SRES
     assert ComputedACO == ACO
