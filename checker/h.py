@@ -381,24 +381,7 @@ def biases():
 
 def rotate(key):
     """ "Each Byte is rotated 3 positions on the left (not shifted)."""
-    assert len(key) == Ar_KEY_LEN + 1 and type(key) == bytearray
-
-    rotated_key = bytearray()
-    for i in range(0, 17):
-        byte = BitArray(key[i : i + 1])
-        assert len(byte.bin) == 8
-        # log.debug('rotate {} byte: {}, {}'.format(i, byte.bin, byte.uint))
-        # rotated_byte = byte << 3
-        rotated_byte = byte
-        rotated_byte.rol(3)
-        assert len(rotated_byte.bin) == 8
-        # log.debug('rotate {} rotated_byte: {}, {}'.format(i, rotated_byte.bin, rotated_byte.uint))
-        # NOTE: byte.uint is unsigned, byte.int is signed
-        rotated_key.append(rotated_byte.uint)
-
-    # log.debug('rotate rotated_key: {}'.format(repr(rotated_key)))
-    assert len(rotated_key) == Ar_KEY_LEN + 1
-    return rotated_key
+    return key[3:] + key[:3]
 
 
 def add_bytes_mod256(l, r):
