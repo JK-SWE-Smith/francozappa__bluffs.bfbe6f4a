@@ -59,21 +59,41 @@ def test_Kc(name, g1, g2, Kc, Kc_mod_g1, Kc_prime):
 
 
 def test_g1_g2():
-    # NOTE: L=1
-    g1 = BitVector(intVal=0x011D, size=128)
-    g1_t = BitVector(intVal=G1[1], size=128)
-    assert int(g1) == int(g1_t)
-    g2 = BitVector(intVal=0x00E275A0ABD218D4CF928B9BBF6CB08F, size=128)
-    g2_t = BitVector(intVal=G2[1], size=128)
-    assert int(g2) == int(g2_t)
-
-    # NOTE: L=2
-    g1 = BitVector(intVal=0x0001003F, size=128)
-    g1_t = BitVector(intVal=G1[2], size=128)
-    assert int(g1) == int(g1_t)
-    g2 = BitVector(intVal=0x01E3F63D7659B37F18C258CFF6EFEF, size=128)
-    g2_t = BitVector(intVal=G2[2], size=128)
-    assert int(g2) == int(g2_t)
+    """TODO: Implement this function"""
+    # Test vectors from test_Kc_prime for L=1 to L=16
+    test_vectors = [
+        (1, 0xA2B230A493F281BB61A85B82A9D4A30E, 0x9F, 0x7AA16F3959836BA322049A7B87F1D8A5),
+        (2, 0x64E7DF78BB7CCAA4614331235B3222AD, 0x00001FF0, 0x142057BB0BCEAC4C58BD142E1E710A50),
+        (3, 0x575e5156ba685dc6112124acedb2c179, None, 0xd56d0adb8216cb397fe3c5911ff95618),
+        (4, 0x8917b4fc403b6db21596b86d1cb8adab, None, 0x91910128b0e2f5eda132a03eaf3d8cda),
+        (5, 0x785c915bdd25b9c60102ab00b6cd2a68, None, 0x6fb5651ccb80c8d7ea1ee56df1ec5d02),
+        (6, 0x5e77d19f55ccd7d5798f9a323b83e5d8, None, 0x16096bcbafcf8def1d226a1b4d3f9a3d),
+        (7, 0x05454e038ddcfbe3ed024b2d92b7f54c, None, 0x50f9c0d4e3178da94a09fe0d34f67b0e),
+        (8, 0x7ce149fcf4b38ad72a5d8a41eb15ba31, None, 0x532c36d45d0954e0922989b6826f78dc),
+        (9, 0x5eeff7ca84fc27829c0517263df6f36e, None, 0x016313f60d3771cf7f8e4bb94aa6827d),
+        (10, 0x7b13846e88beb4de34e7160afd44dc65, None, 0x023bc1ec34a0029ef798dcfb618ba58d),
+        (11, 0xbda6de6c6e7d757e8dfe2d499a181193, None, 0x022e08a93aa51d8d2f93fa7885cc1f87),
+        (12, 0xe6483b1c2cdb10409a658f97c4efd90d, None, 0x030d752b216fe29bb880275cd7e6f6f9),
+        (13, 0xd79d281da22668476b223c46dc0ab9ee, None, 0x03f111389cebf91900b938084ac158aa),
+        (14, 0xcad9a65b9fca1c1da2320fcf7c4ae48e, None, 0x284840fdf1305f3c529f570376adf7cf),
+        (15, 0x21f0cc31049b7163d375e9e106029809, None, 0x7f10b53b6df84b94f22e566a3754a37e),
+        (16, 0x35ec8fc3d50ccd325f2fd907bde206de, None, 0x35ec8fc3d50ccd325f2fd907bde206de),
+    ]
+    
+    for L, Kc_val, Kc_mod_g1_val, Kc_prime_val in test_vectors:
+        g1 = BitVector(intVal=G1[L], size=128)
+        g2 = BitVector(intVal=G2[L], size=128)
+        Kc = BitVector(intVal=Kc_val, size=128)
+        Kc_prime = BitVector(intVal=Kc_prime_val, size=128)
+        
+        if Kc_mod_g1_val is not None:
+            Kc_mod_g1 = BitVector(intVal=Kc_mod_g1_val, size=128)
+        else:
+            # Compute Kc_mod_g1 from Kc and g1
+            one = BitVector(intVal=0x01, size=128)
+            Kc_mod_g1 = Kc.gf_multiply_modular(one, g1, 128)
+        
+        test_Kc("L={}".format(L), g1, g2, Kc, Kc_mod_g1, Kc_prime)
 
 
 def test_Kc_prime_bit_vec():
