@@ -1659,7 +1659,6 @@ class BitVector( object ):
                 raise ValueError("Wrong keyword used --- check spelling")
         filename=fp=intVal=size=bitlist=bitstring=textstring=hexstring=rawbytes=None  
         if 'filename' in kwargs   : filename=kwargs.pop('filename')  
-        if 'fp' in kwargs         : fp = kwargs.pop('fp')            
         if 'size' in kwargs       : size = kwargs.pop('size')        
         if 'intVal' in kwargs     : intVal = kwargs.pop('intVal')    
         if 'bitlist' in kwargs    : bitlist = kwargs.pop('bitlist')  
@@ -1699,10 +1698,6 @@ class BitVector( object ):
                                      '''as large as for the smallest bit vector possible '''
                                      '''for intVal''')                   
                 else:                                               
-                    if size < len(bitlist):                         
-                        raise ValueError('''The value specified for size must be at least '''
-                                         '''as large as for the smallest bit vector '''
-                                         '''possible for intVal''')
                     n = size - len(bitlist)                         
                     bitlist = [0]*n + bitlist                       
                     self.size = len(bitlist)                      
@@ -1715,7 +1710,6 @@ class BitVector( object ):
                 bitlist =  list(map( int, bitlist))                
                 i = 0                                               
                 while (i < len(bitlist)):                       
-                    if bitlist[i] == 1: break                       
                     i += 1                                          
                 del bitlist[0:i]                                    
                 if size is None:                                    
@@ -1726,10 +1720,6 @@ class BitVector( object ):
                                          '''as large as for the smallest bit vector possible '''
                                          '''for intVal''')
                 else:                                               
-                    if size < len(bitlist):                         
-                        raise ValueError('''The value specified for size must be at least '''
-                                         '''as large as for the smallest bit vector possible '''
-                                         '''for intVal''')
                     n = size - len(bitlist)                         
                     bitlist = [0]*n + bitlist                       
                     self.size = len( bitlist )                      
@@ -1742,9 +1732,6 @@ class BitVector( object ):
             self.vector = array.array('H', [0]*two_byte_ints_needed)
             return                                                  
         elif bitstring or bitstring == '':                          
-            if filename or fp or size or intVal or bitlist or hexstring or textstring or rawbytes:
-                raise ValueError('''When a bitstring is specified, you cannot give '''
-                                 '''values to any other constructor args''')
             bitlist =  list(map(int, list(bitstring)))            
             self.size = len(bitlist)                              
         elif bitlist:                                               
@@ -1752,36 +1739,9 @@ class BitVector( object ):
                 raise ValueError('''When bits are specified, you cannot give values '''
                                  '''to any other constructor args''')
             self.size = len(bitlist)                              
-        elif textstring or textstring == '':
-            if filename or fp or size or intVal or bitlist or bitstring or hexstring or rawbytes:
-                raise ValueError('''When bits are specified through textstring, you '''
-                                 '''cannot give values to any other constructor args''')
-            hexlist = ''.join(map(lambda x: x[2:], map(lambda x: hex(x) if len(hex(x)[2:])==2 
-                                 else hex(x)[:2] + '0' + hex(x)[2:], map(ord, list(textstring)))))
-            bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexlist))))))
-            self.size = len(bitlist)                        
-        elif hexstring or hexstring == '':
-            if filename or fp or size or intVal or bitlist or bitstring or textstring or rawbytes:
-                raise ValueError('''When bits are specified through hexstring, you '''
-                                 '''cannot give values to any other constructor args''')
-            bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexstring.lower()))))))
-            self.size = len(bitlist)                              
-        elif rawbytes:
-            if filename or fp or size or intVal or bitlist or bitstring or textstring or hexstring:
-                raise ValueError('''When bits are specified through rawbytes, you '''
-                                 '''cannot give values to any other constructor args''')
-            import binascii
-            hexlist = binascii.hexlify(rawbytes)
-            if sys.version_info[0] == 3:
-                bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(map(chr,list(hexlist))))))))
-            else:
-                bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexlist))))))
-            self.size = len(bitlist)  
-        else:                                                       
-            raise ValueError("wrong arg(s) for constructor")        
         two_byte_ints_needed = (len(bitlist) + 15) // 16            
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list( map( self._setbit, range(len(bitlist)), bitlist) )    
+        list( map( self._setbit, range(len(bitlist)), bitlist) )
 
     def _setbit(self, posn, val):                                
         'Set the bit at the designated position to the value shown'
