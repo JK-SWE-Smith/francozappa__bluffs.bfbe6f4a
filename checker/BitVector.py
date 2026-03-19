@@ -2404,17 +2404,10 @@ class BitVector( object ):
                                    list(map(operator.__rshift__,right_most_bits, [15]*size))))
         self._setbit(0, 0)                                           
 
-    def shift_left( self, n ):                                       
-        '''
-        Call this method if you want to shift in-place a bitvector to the left
-        non-circularly.  As a bitvector is shifted non-circularly to the
-        left, the exposed bit positions at the right end are filled with
-        zeros. This method returns the bitvector object on which it is
-        invoked.  This is to allow for chained invocations of the method.
-        '''
+    def shift_right( self, n ):                                      
         for i in range(n):                                           
-            self.shift_left_by_one()                                 
-        return self                                                  
+            self.shift_right_by_one()                                
+        return self
 
     def shift_right( self, n ):                                      
         '''
