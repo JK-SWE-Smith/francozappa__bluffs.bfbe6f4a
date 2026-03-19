@@ -2371,21 +2371,21 @@ class BitVector( object ):
             self.vector[i+1] |= right_bit >> 15                 
         self._setbit(0, right_most_bit)                         
 
-    def shift_left_by_one(self):                                
+    def shift_left_by_one(self):
         '''
         For a one-bit in-place left non-circular shift.  Note that bitvector size
         does not change.  The leftmost bit that moves past the first element of the
         bitvector is discarded and rightmost bit of the returned vector is set to
         zero.
         '''
-        size = len(self.vector)                                 
-        left_most_bits = list(map(operator.__and__, self.vector, [1]*size))  
-        left_most_bits.append(left_most_bits[0])                    
-        del(left_most_bits[0])                                      
-        self.vector = list(map(operator.__rshift__, self.vector, [1]*size)) 
+        size = len(self.vector)
+        left_most_bits = list(map(operator.__and__, self.vector, [1]*size))
+        left_most_bits.append(left_most_bits[0])
+        del(left_most_bits[0])
+        self.vector = list(map(operator.__rshift__, self.vector, [1]*size))
         self.vector = list(map( operator.__or__, self.vector, \
-                               list(map(operator.__lshift__, left_most_bits, [15]*size))))
-        self._setbit(self.size -1, 0)                                
+                               list(map(operator.__lshift__, left_most_bits, [0]*size))))
+        self._setbit(self.size -1, 0)
 
     def shift_right_by_one(self):                                    
         '''
