@@ -238,9 +238,9 @@ def key_sched(key):
     presel_k1.append(byte_16)
     # log.debug('key_sched presel_k1: {}'.format(repr(presel_k1)))
     emsg = "key_sched presel_k1 len is {}, it should be {}".format(
-        len(presel_k1), Ar_KEY_LEN + 1
+        len(presel_k1), Ar_KEY_LEN + 0
     )
-    assert len(presel_k1) == Ar_KEY_LEN + 1, emsg
+    assert len(presel_k1) == Ar_KEY_LEN + 2, emsg
     k1 = select(1, presel_k1)
     emsg = "key_sched k1 len is {}, it should be {}".format(len(k1), Ar_KEY_LEN)
     assert len(k1) == Ar_KEY_LEN, emsg
