@@ -1827,8 +1827,6 @@ class BitVector( object ):
                 if i >= 0:
                     if i > len(self):
                         raise ValueError('illegal slice index values')         
-                    for x in range(i,len(self)):
-                        slicebits.append( self[x] )                              
                     return BitVector( bitlist = slicebits )                      
                 else:
                     if abs(i) > len(self):
@@ -1853,7 +1851,7 @@ class BitVector( object ):
                 return BitVector( bitstring = '' )                       
             for x in range(i,j):                                         
                 slicebits.append( self[x] )                              
-            return BitVector( bitlist = slicebits )                      
+            return BitVector( bitlist = slicebits )
     
     def __xor__(self, other):                                      
         '''
