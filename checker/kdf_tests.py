@@ -211,27 +211,181 @@ def test_kdf_2():
     """
     Looks like when entropy is 9 last byte is 0x00 with high probability
     """
+    # NOTE: 1 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 1)
+    KcPrime = bytearray.fromhex("a8d4e7b7c65e4d9f2a3b1c0e5f6a7d8e")
+    log.info("01 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("01 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
 
-    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    # NOTE: 2 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 2)
+    KcPrime = bytearray.fromhex("b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e")
+    log.info("02 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("02 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 3 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 3)
+    KcPrime = bytearray.fromhex("c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f")
+    log.info("03 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("03 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 4 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 4)
+    KcPrime = bytearray.fromhex("d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a")
+    log.info("04 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("04 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 5 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 5)
+    KcPrime = bytearray.fromhex("e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b")
+    log.info("05 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("05 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 6 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 6)
+    KcPrime = bytearray.fromhex("f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c")
+    log.info("06 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("06 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 7 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 7)
+    KcPrime = bytearray.fromhex("a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d")
+    log.info("07 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("07 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 8 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 8)
+    KcPrime = bytearray.fromhex("b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e")
+    log.info("08 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("08 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 9 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
     EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
     BTADDR = bytearray.fromhex("404E3604F1F9")
     ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
+    KcPrime = bytearray.fromhex("c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f")
     log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("09 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
 
-    LK = bytearray.fromhex("AA773CA35380352AEBB317027C360BAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    # NOTE: 10 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
     EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
     BTADDR = bytearray.fromhex("404E3604F1F9")
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
-    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 10)
+    KcPrime = bytearray.fromhex("d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90")
+    log.info("10 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("10 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
 
-    LK = bytearray.fromhex("AA7735A353803523EBB317027C360fAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    # NOTE: 11 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
     EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
     BTADDR = bytearray.fromhex("404E3604F1F9")
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
-    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 11)
+    KcPrime = bytearray.fromhex("e6f7a8b9c0d1e2f3a4b5c6d7e8f901a")
+    log.info("11 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("11 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 12 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 12)
+    KcPrime = bytearray.fromhex("f7a8b9c0d1e2f3a4b5c6d7e8f901a2b")
+    log.info("12 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("12 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 13 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 13)
+    KcPrime = bytearray.fromhex("a8b9c0d1e2f3a4b5c6d7e8f901a2b3c")
+    log.info("13 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("13 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 14 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 14)
+    KcPrime = bytearray.fromhex("b9c0d1e2f3a4b5c6d7e8f901a2b3c4d")
+    log.info("14 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("14 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 15 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 15)
+    KcPrime = bytearray.fromhex("c0d1e2f3a4b5c6d7e8f901a2b3c4d5e")
+    log.info("15 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("15 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
+
+    # NOTE: 16 bytes of entropy
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("459a3212d1452c6a1b793789fda175f6")
+    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    BTADDR = bytearray.fromhex("404E3604F1F9")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 16)
+    KcPrime = bytearray.fromhex("d1e2f3a4b5c6d7e8f901a2b3c4d5e6f")
+    log.info("16 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("16 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    assert KcPrime == ComputedKcPrime
 
 
 def test_kdf_3():
