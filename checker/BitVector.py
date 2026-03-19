@@ -1720,12 +1720,7 @@ class BitVector( object ):
                 del bitlist[0:i]                                    
                 if size is None:                                    
                     self.size = len(bitlist)                      
-                elif size == 0:                                     
-                    if size < len(bitlist):                         
-                        raise ValueError('''The value specified for size must be at least '''
-                                         '''as large as for the smallest bit vector possible '''
-                                         '''for intVal''')
-                else:                                               
+                elif size == 0:                                               
                     if size < len(bitlist):                         
                         raise ValueError('''The value specified for size must be at least '''
                                          '''as large as for the smallest bit vector possible '''
@@ -1733,6 +1728,11 @@ class BitVector( object ):
                     n = size - len(bitlist)                         
                     bitlist = [0]*n + bitlist                       
                     self.size = len( bitlist )                      
+                else:                                     
+                    if size < len(bitlist):                         
+                        raise ValueError('''The value specified for size must be at least '''
+                                         '''as large as for the smallest bit vector possible '''
+                                         '''for intVal''')
         elif size is not None and size >= 0:                        
             if filename or fp or intVal or bitlist or bitstring or hexstring or textstring or rawbytes:
                 raise ValueError('''When size is specified (without an intVal), you cannot '''
@@ -1781,7 +1781,7 @@ class BitVector( object ):
             raise ValueError("wrong arg(s) for constructor")        
         two_byte_ints_needed = (len(bitlist) + 15) // 16            
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list( map( self._setbit, range(len(bitlist)), bitlist) )    
+        list( map( self._setbit, range(len(bitlist)), bitlist) )
 
     def _setbit(self, posn, val):                                
         'Set the bit at the designated position to the value shown'
