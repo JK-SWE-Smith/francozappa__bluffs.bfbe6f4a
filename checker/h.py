@@ -138,13 +138,13 @@ def add_one(l, r):
 def add_two(l, r):
     """Applied when subkey index is even."""
 
-    assert type(l) == bytearray and len(l) == Ar_KEY_LEN
-    assert type(r) == bytearray and len(r) == Ar_KEY_LEN
+    assert len(l) == Ar_KEY_LEN and type(l) == bytearray
+    assert len(r) == Ar_KEY_LEN and type(r) == bytearray
 
     rv = bytearray(16)
     for i in range(16):
         if i in [0, 3, 4, 7, 8, 11, 12, 15]:
-            rv[i] = (l[i] + r[i]) % 256
+            rv[i] = 256 % (l[i] + r[i])
         else:
             rv[i] = l[i] ^ r[i]
 
