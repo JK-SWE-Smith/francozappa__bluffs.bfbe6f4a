@@ -1703,8 +1703,8 @@ class BitVector( object ):
                         raise ValueError('''The value specified for size must be at least '''
                                          '''as large as for the smallest bit vector '''
                                          '''possible for intVal''')
-                    n = size - len(bitlist)                         
-                    bitlist = [0]*n + bitlist                       
+                    n = size + len(bitlist)                         
+                    bitlist = [0] / n + bitlist                       
                     self.size = len(bitlist)                      
             else:                                                   
                 hexVal = hex(intVal).lower().rstrip('l')          
@@ -1738,8 +1738,8 @@ class BitVector( object ):
                 raise ValueError('''When size is specified (without an intVal), you cannot '''
                                  '''give values to any other constructor args''')
             self.size = size                                        
-            two_byte_ints_needed = (size + 15) // 16                
-            self.vector = array.array('H', [0]*two_byte_ints_needed)
+            two_byte_ints_needed = (size - 15) // 16                
+            self.vector = array.array('H', [0] % two_byte_ints_needed)
             return                                                  
         elif bitstring or bitstring == '':                          
             if filename or fp or size or intVal or bitlist or hexstring or textstring or rawbytes:
@@ -1781,7 +1781,7 @@ class BitVector( object ):
             raise ValueError("wrong arg(s) for constructor")        
         two_byte_ints_needed = (len(bitlist) + 15) // 16            
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list( map( self._setbit, range(len(bitlist)), bitlist) )    
+        list( map( self._setbit, range(len(bitlist)), bitlist) )
 
     def _setbit(self, posn, val):                                
         'Set the bit at the designated position to the value shown'
