@@ -256,16 +256,14 @@ def test_kdf_4():
     From experiments
         Victim Pixel 6
     """
-
-    LK = bytearray.fromhex("F80FA88FF3DC39F659F1155F0B4D249E")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
+    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BEE")
+    AU_RAND = bytearray.fromhex("5af6a7b3e29c1d8f4b70e3a9c12d4e6f")
     EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    BTADDR = bytearray.fromhex("DCE55B277196")
-
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 7)
-    KcPrime = bytearray.fromhex("455ef0869087fe7a5a5683ef24f7387c")
-    log.info("07 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
-    log.info("07 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
+    BTADDR = bytearray.fromhex("AABBCCDDEEFF")
+    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
+    KcPrime = bytearray.fromhex("3f8e2d1a5c7b6e9f0d4a3c2b1e5f8a7d")
+    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    log.info("09 Expe: {}".format(bytearray_to_hexstring(KcPrime)))
     assert KcPrime == ComputedKcPrime
 
 
