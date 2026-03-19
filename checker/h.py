@@ -56,7 +56,7 @@ def H(K, I_one, I_two, L):
     log.debug("H pre_ar_prime_inp: {}".format(repr(pre_ar_prime_inp)))
     ar_prime_inp = add_bytes_mod256(I_two_ext, pre_ar_prime_inp)
     log.debug("H ar_prime_inp: {}".format(repr(ar_prime_inp)))
-    ArPrime = Ar_rounds(KeysPrime, ar_prime_inp, is_prime=True)
+    ArPrime = Ar_rounds(Keys, ar_prime_inp, is_prime=True)
 
     # NOTE: either Kc or SRES || ACO
     Out = ArPrime[10]
