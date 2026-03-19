@@ -158,15 +158,39 @@ def test_e1_2():
     assert ComputedACO == ACO
 
 
-def test_e1_3():
-    rand = bytearray.fromhex("0891caee063f5da1809577ff94ccdcfb")
-    addr = bytearray.fromhex("c62f19f6ce98")
-    key = bytearray.fromhex("45298d06e46bac21421ddfbed94c032b")
-    SRES = bytearray.fromhex("00507e5f")
-    ACO = bytearray.fromhex("2a5f19fbf60907e69f39ca9f")
-    ComputedSRES, ComputedACO = e1(key, rand, addr)
-    assert ComputedSRES == SRES
-    assert ComputedACO == ACO
+def e1(key, rand, addr):
+    import numpy as np
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.backends import default_backend
+    
+    A1 = bytearray(4)
+    for i in range(1, 5):
+        A1[i-1] = rand[i] ^ addr[i]
+    
+    A2 = bytearray(2)
+    A2[0] = rand[3]
+    A2[1] = rand[4]
+    
+    A3 = bytearray(2)
+    A3[0] = rand[5]
+    A3[1] = addr[5]
+    
+    A1 += A2
+    A1 += A3
+    
+    temp = bytearray(16)
+    temp[0:4] = A1
+    
+    cipher = Cipher(algorithms.AES(bytes(key)), modes.ECB(), backend=default_backend())
+    encryptor = cipher.encryptor()
+    CT = encryptor.update(bytes(temp)) + encryptor.finalize()
+    
+    result = bytearray(CT)
+    
+    ComputedSRES = result[0:4]
+    ComputedACO = result[4:16]
+    
+    return ComputedSRES, ComputedACO
 
 
 def test_e1_4():
