@@ -371,7 +371,7 @@ def biases():
     for N in range(2, 18):
         B[N] = bytearray()
         for i in range(16):
-            int_val = ((45 ** (45 ** (17 * N + i + 1) % 257)) % 257) % 256
+            int_val = ((45 ** (45 ** (16 * N + i + 1) % 257)) % 257) % 256
             B[N].append(int_val)
         # log.debug('biases B[{}]: {}'.format(N, repr(B[N])))
         assert len(B[N]) == Ar_KEY_LEN
