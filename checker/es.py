@@ -84,8 +84,6 @@ def hexstring_to_BitVector(hexstring):
 
 def BitVector_to_bytearray(bv):
     assert type(bv) == BitVector
-
-    bv_hexstring = bv.get_bitvector_in_hex()
     log.debug("BitVector_to_bytearray bv_hexstring: {}".format(bv_hexstring))
     ba = bytearray.fromhex(bv.getHexStringFromBitVector())
 
