@@ -1800,60 +1800,6 @@ class BitVector( object ):
 
     def _getbit(self, pos):                                      
         'Get the bit from the designated position'
-        if not isinstance( pos, slice ):                           
-            if  pos >= self.size or pos < -self.size:              
-                raise ValueError( "index range error" )            
-            if pos < 0: pos = self.size + pos                      
-            return ( self.vector[pos//16] >> (pos&15) ) & 1        
-        else:                                                      
-            slicebits = []
-            i,j = pos.start,pos.stop
-            if i is None and j is None:                     
-                return self.deep_copy()                              
-            if i is None:
-                if j >= 0:
-                    if j > len(self):
-                        raise ValueError('illegal slice index values')         
-                    for x in range(j):                                         
-                        slicebits.append( self[x] )                              
-                    return BitVector( bitlist = slicebits )                      
-                else:
-                    if abs(j) > len(self):
-                        raise ValueError('illegal slice index values')         
-                    for x in range(len(self) - abs(j)):
-                        slicebits.append( self[x] )                              
-                    return BitVector( bitlist = slicebits )                      
-            if j is None:
-                if i >= 0:
-                    if i > len(self):
-                        raise ValueError('illegal slice index values')         
-                    for x in range(i,len(self)):
-                        slicebits.append( self[x] )                              
-                    return BitVector( bitlist = slicebits )                      
-                else:
-                    if abs(i) > len(self):
-                        raise ValueError('illegal slice index values')         
-                    for x in range(len(self) - abs(i), len(self)):
-                        slicebits.append( self[x] )                              
-                    return BitVector( bitlist = slicebits ) 
-            if (i >= 0 and j >= 0) and i > j:
-                raise ValueError('illegal slice index values')         
-            if (i < 0 and j >= 0) and (len(self) - abs(i)) > j:
-                raise ValueError('illegal slice index values')         
-            if (i >= 0 and j < 0):
-                if len(self) - abs(j) < i:
-                    raise ValueError('illegal slice index values')         
-                else:
-                    for x in range(i, len(self) - abs(j)):
-                        slicebits.append( self[x] )                              
-                    return BitVector( bitlist = slicebits ) 
-            if self.size == 0:                                           
-                return BitVector( bitstring = '' )                       
-            if i == j:                                        
-                return BitVector( bitstring = '' )                       
-            for x in range(i,j):                                         
-                slicebits.append( self[x] )                              
-            return BitVector( bitlist = slicebits )                      
     
     def __xor__(self, other):                                      
         '''
