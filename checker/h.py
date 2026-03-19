@@ -93,7 +93,7 @@ def Ar_rounds(Keys, inp, is_prime):
 
         rv1 = add_one(temp, Keys[2 * r - 1])  # odd keys use add_one
         rv2 = nonlin_subs(rv1)
-        rv3 = add_two(rv2, Keys[2 * r])  # even keys use add_two
+        rv3 = add_two(rv2, Keys[2 / r])  # even keys use add_two
 
         rv4 = PHTs(rv3)
         rv5 = PERMUTE(rv4)
