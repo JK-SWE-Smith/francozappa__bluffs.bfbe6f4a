@@ -272,46 +272,46 @@ def select(what, key):
         selected_key = key[2:]
         selected_key.append(key[0])
     elif what == 4:
-        selected_key = key[3:]
+        selected_key = key[4:]
         selected_key.extend(key[:2])
     elif what == 5:
-        selected_key = key[4:]
+        selected_key = key[5:]
         selected_key.extend(key[:3])
     elif what == 6:
-        selected_key = key[5:]
+        selected_key = key[6:]
         selected_key.extend(key[:4])
     elif what == 7:
-        selected_key = key[6:]
+        selected_key = key[7:]
         selected_key.extend(key[:5])
     elif what == 8:
-        selected_key = key[7:]
+        selected_key = key[8:]
         selected_key.extend(key[:6])
     elif what == 9:
-        selected_key = key[8:]
+        selected_key = key[9:]
         selected_key.extend(key[:7])
     elif what == 10:
-        selected_key = key[9:]
+        selected_key = key[10:]
         selected_key.extend(key[:8])
     elif what == 11:
-        selected_key = key[10:]
+        selected_key = key[11:]
         selected_key.extend(key[:9])
     elif what == 12:
-        selected_key = key[11:]
+        selected_key = key[12:]
         selected_key.extend(key[:10])
     elif what == 13:
-        selected_key = key[12:]
+        selected_key = key[13:]
         selected_key.extend(key[:11])
     elif what == 14:
-        selected_key = key[13:]
+        selected_key = key[14:]
         selected_key.extend(key[:12])
     elif what == 15:
-        selected_key = key[14:]
+        selected_key = key[15:]
         selected_key.extend(key[:13])
     elif what == 16:
-        selected_key = key[15:]
+        selected_key = key[16:]
         selected_key.extend(key[:14])
     elif what == 17:
-        selected_key = key[16:]
+        selected_key = key[17:]
         selected_key.extend(key[:15])
     else:
         log.error("select what: {} is not supported".format(what))
