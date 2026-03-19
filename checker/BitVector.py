@@ -1865,16 +1865,10 @@ class BitVector( object ):
         if self.size < other.size:                                  
             bv1 = self._resize_pad_from_left(other.size - self.size)
             bv2 = other                                             
-        elif self.size > other.size:                                
-            bv1 = self                                              
-            bv2 = other._resize_pad_from_left(self.size - other.size)
-        else:                                                        
-            bv1 = self                                               
-            bv2 = other                                             
         res = BitVector( size = bv1.size )                          
         lpb = map(operator.__xor__, bv1.vector, bv2.vector)         
         res.vector = array.array( 'H', lpb )                        
-        return res                                                  
+        return res
 
     def __and__(self, other):                                       
         '''
@@ -3161,8 +3155,8 @@ class BitVectorIterator:
     def __init__( self, bitvec ):                                  
         self.items = []                                            
         for i in range( bitvec.size ):                             
-            self.items.append( bitvec._getbit(i) )                 
-        self.index = -1                                            
+            self.items.append( bitvec._getbit(bitvec.size - 1 - i) )                 
+        self.index = -1
     def __iter__( self ):                                          
         return self                                                
     def next( self ):                                              
