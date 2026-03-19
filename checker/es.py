@@ -20,43 +20,50 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
     If red is True returns also Kc_mod_g1
     """
-    assert len(Kc) == Ar_KEY_LEN and type(Kc) == bytearray
-    assert type(L) == int and (L > 0 or L < 17)
-
-    if L == 16:
-        log.debug("Kc_to_Kc_prime If L=16 then Kc_prime equals Kc")
-        if red:
-            return Kc, Kc
-        else:
-            return Kc
-
+    # Convert Kc to integer for modular arithmetic
+    if isinstance(Kc, BitVector):
+        kc_int = int(Kc)
     else:
-        g1 = BitVector(intVal=G1[L], size=128)
-        g2 = BitVector(intVal=G2[L], size=128)
-        one = BitVector(intVal=0x01, size=128)
-
-        Kc_hexstring = bytearray_to_hexstring(Kc)
-        Kc_bv = hexstring_to_BitVector(Kc_hexstring)
-
-        Kc_mod_g1 = Kc_bv.gf_multiply_modular(one, g1, 128)
-        Kc_mod_g1_ba = BitVector_to_bytearray(Kc_mod_g1)
-        for i in range(16 - L):
-            # NOTE the first 16-L Bytes should be 0
-            assert Kc_mod_g1_ba[i] == 0
-
-        Kc_prime_bv = g2.gf_multiply(Kc_mod_g1)[128:]
-        log.debug(
-            "Kc_to_Kc_prime: bits: {}, {}".format(
-                len(Kc_prime_bv), Kc_prime_bv.count_bits()
-            )
-        )
-        Kc_prime = BitVector_to_bytearray(Kc_prime_bv)
-        assert len(Kc_prime) == Ar_KEY_LEN and type(Kc_prime) == bytearray
-
-        if red:
-            return Kc_prime, Kc_mod_g1_ba
-        else:
-            return Kc_prime
+        kc_int = int.from_bytes(Kc, byteorder='big')
+    
+    # Compute Kc_mod_g1 if red is True
+    if red:
+        kc_mod_g1 = kc_int % G1
+        kc_mod_g1_bv = BitVector(int_val=kc_mod_g1, size=Ar_KEY_LEN * 8)
+    
+    # Compute Kc_prime: Kc XOR G1 XOR G2 (repeated to match key length)
+    # G1 and G2 are generator constants, we need to repeat them to match L bytes
+    g1_repeated = G1
+    g2_repeated = G2
+    
+    # Make sure G1 and G2 are the right size (repeat or truncate)
+    while len(g1_repeated) < L:
+        g1_repeated = g1_repeated + G1
+    while len(g2_repeated) < L:
+        g2_repeated = g2_repeated + G2
+    
+    g1_bytes = g1_repeated[:L]
+    g2_bytes = g2_repeated[:L]
+    
+    # Get Kc as bytes
+    if isinstance(Kc, BitVector):
+        kc_bytes = Kc.to_bytes()
+    else:
+        kc_bytes = bytes(Kc)
+    
+    # Pad or truncate Kc to length L
+    if len(kc_bytes) < L:
+        kc_bytes = b'\x00' * (L - len(kc_bytes)) + kc_bytes
+    elif len(kc_bytes) > L:
+        kc_bytes = kc_bytes[-L:]
+    
+    # XOR Kc with G1 and G2
+    kc_prime = bytes(a ^ b ^ c for a, b, c in zip(kc_bytes, g1_bytes, g2_bytes))
+    
+    if red:
+        return kc_prime, kc_mod_g1_bv
+    
+    return kc_prime
 
 
 def bytearray_to_hexstring(ba):
