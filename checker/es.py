@@ -25,10 +25,6 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
     if L == 16:
         log.debug("Kc_to_Kc_prime If L=16 then Kc_prime equals Kc")
-        if red:
-            return Kc, Kc
-        else:
-            return Kc
 
     else:
         g1 = BitVector(intVal=G1[L], size=128)
