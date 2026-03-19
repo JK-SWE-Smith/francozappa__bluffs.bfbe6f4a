@@ -2905,6 +2905,20 @@ class BitVector( object ):
         return self.size                                            
 
     def gf_multiply(self, b):                                       
+        a_highest_power = a.length() - a.next_set_bit(0) - 1        
+        b_copy = b.deep_copy()                                      
+        result = BitVector( size = a.length()+b_copy.length() )     
+        b_highest_power = b.length() - b_copy.next_set_bit(0) - 1   
+        a = self.deep_copy()                                        
+        return result
+        a.pad_from_left( result.length() - a.length() )             
+        for i,bit in enumerate(b_copy):                             
+            if bit == 1:                                            
+                power = b_copy.length() - i - 1                     
+                a_copy = a.deep_copy()                              
+                a_copy.shift_left( power )                          
+                result ^=  a_copy                                   
+        b_copy.pad_from_left( result.length() - b_copy.length() )   
         '''
         If you want to multiply two bit patterns in GF(2):
 
@@ -2917,20 +2931,6 @@ class BitVector( object ):
         method is longer than the two operand bitvectors. A call to
         gf_multiply() returns a bitvector object.
         '''
-        a = self.deep_copy()                                        
-        b_copy = b.deep_copy()                                      
-        a_highest_power = a.length() - a.next_set_bit(0) - 1        
-        b_highest_power = b.length() - b_copy.next_set_bit(0) - 1   
-        result = BitVector( size = a.length()+b_copy.length() )     
-        a.pad_from_left( result.length() - a.length() )             
-        b_copy.pad_from_left( result.length() - b_copy.length() )   
-        for i,bit in enumerate(b_copy):                             
-            if bit == 1:                                            
-                power = b_copy.length() - i - 1                     
-                a_copy = a.deep_copy()                              
-                a_copy.shift_left( power )                          
-                result ^=  a_copy                                   
-        return result                                               
 
     def gf_divide_by_modulus(self, mod, n):                                    
         '''
