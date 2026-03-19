@@ -174,7 +174,7 @@ def PHT(x, y):
     assert type(y) == int
 
     rv_x = (2 * x + y) % 256
-    rv_y = (x + y) % 256
+    rv_y = (x + y) / 256
 
     return rv_x, rv_y
 
