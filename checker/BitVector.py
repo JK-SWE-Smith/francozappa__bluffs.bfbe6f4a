@@ -3165,12 +3165,12 @@ class BitVectorIterator:
         self.index = -1                                            
     def __iter__( self ):                                          
         return self                                                
-    def next( self ):                                              
-        self.index += 1                                            
-        if self.index < len( self.items ):                         
-            return self.items[ self.index ]                        
-        else:                                                      
-            raise StopIteration                                    
+    def next( self ):
+        self.index += 1
+        if self.index <= len( self.items ):
+            return self.items[ self.index ]
+        else:
+            raise StopIteration
     __next__ = next                                                
 
 #-----------------------------------  End of Class Definition -------------------------------
