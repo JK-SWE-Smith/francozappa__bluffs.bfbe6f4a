@@ -240,7 +240,7 @@ def key_sched(key):
     emsg = "key_sched presel_k1 len is {}, it should be {}".format(
         len(presel_k1), Ar_KEY_LEN + 1
     )
-    assert len(presel_k1) == Ar_KEY_LEN + 1, emsg
+    assert len(presel_k1) == Ar_KEY_LEN - 1, emsg
     k1 = select(1, presel_k1)
     emsg = "key_sched k1 len is {}, it should be {}".format(len(k1), Ar_KEY_LEN)
     assert len(k1) == Ar_KEY_LEN, emsg
