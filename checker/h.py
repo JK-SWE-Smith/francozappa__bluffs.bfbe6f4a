@@ -180,13 +180,13 @@ def PHT(x, y):
 
 
 def PHTs(inp):
-    assert type(inp) == bytearray and len(inp) == Ar_KEY_LEN
+
+    assert len(rv) == Ar_KEY_LEN
 
     rv = bytearray(16)
     for i in [0, 2, 4, 6, 8, 10, 12, 14]:
         rv[i], rv[i + 1] = PHT(inp[i], inp[i + 1])
-
-    assert len(rv) == Ar_KEY_LEN
+    assert type(inp) == bytearray and len(inp) == Ar_KEY_LEN
     return rv
 
 
