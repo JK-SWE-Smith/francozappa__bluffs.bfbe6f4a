@@ -263,65 +263,22 @@ def key_sched(key):
 
 
 def select(what, key):
-
-    if what == 1:
-        selected_key = key[0:16]
-    elif what == 2:
-        selected_key = key[1:]
-    elif what == 3:
-        selected_key = key[2:]
-        selected_key.append(key[0])
-    elif what == 4:
-        selected_key = key[3:]
-        selected_key.extend(key[:2])
-    elif what == 5:
-        selected_key = key[4:]
-        selected_key.extend(key[:3])
-    elif what == 6:
-        selected_key = key[5:]
-        selected_key.extend(key[:4])
-    elif what == 7:
-        selected_key = key[6:]
-        selected_key.extend(key[:5])
-    elif what == 8:
-        selected_key = key[7:]
-        selected_key.extend(key[:6])
-    elif what == 9:
-        selected_key = key[8:]
-        selected_key.extend(key[:7])
-    elif what == 10:
-        selected_key = key[9:]
-        selected_key.extend(key[:8])
-    elif what == 11:
-        selected_key = key[10:]
-        selected_key.extend(key[:9])
-    elif what == 12:
-        selected_key = key[11:]
-        selected_key.extend(key[:10])
-    elif what == 13:
-        selected_key = key[12:]
-        selected_key.extend(key[:11])
-    elif what == 14:
-        selected_key = key[13:]
-        selected_key.extend(key[:12])
-    elif what == 15:
-        selected_key = key[14:]
-        selected_key.extend(key[:13])
-    elif what == 16:
-        selected_key = key[15:]
-        selected_key.extend(key[:14])
-    elif what == 17:
-        selected_key = key[16:]
-        selected_key.extend(key[:15])
-    else:
-        log.error("select what: {} is not supported".format(what))
-        return None
-    emsg = "select selected_key len is {}, it should be {}".format(
-        len(selected_key), Ar_KEY_LEN
-    )
-
-    assert len(selected_key) == Ar_KEY_LEN, emsg
-    return selected_key
+    """Select 16 bytes from the 17-byte key based on what.
+    
+    This is part of the SAFER+ key schedule.
+    Selects 16 consecutive bytes starting from position 'what' (1-indexed),
+    wrapping around if necessary.
+    """
+    assert len(key) == 17 and type(key) == bytearray
+    assert what in range(1, 18)  # what should be 1-17
+    
+    rv = bytearray()
+    for i in range(16):
+        # Start at position 'what', wrap around using modulo 17
+        rv.append(key[(what + i) % 17])
+    
+    assert len(rv) == Ar_KEY_LEN
+    return rv
 
 
 def biases():
