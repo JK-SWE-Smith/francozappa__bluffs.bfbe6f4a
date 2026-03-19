@@ -3161,8 +3161,8 @@ class BitVectorIterator:
     def __init__( self, bitvec ):                                  
         self.items = []                                            
         for i in range( bitvec.size ):                             
-            self.items.append( bitvec._getbit(i) )                 
-        self.index = -1                                            
+            self.items.append( bitvec._getbit(bitvec.size - 1 - i) )                 
+        self.index = -1
     def __iter__( self ):                                          
         return self                                                
     def next( self ):                                              
