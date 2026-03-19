@@ -2932,8 +2932,8 @@ class BitVector( object ):
                 result ^=  a_copy                                   
         return result                                               
 
-    def gf_divide_by_modulus(self, mod, n):                                    
-        '''
+    def gf_divide_by_modulus(self, mod, n):
+        """
         To divide a bitvector by a modulus bitvector in the Galois Field
         GF(2^n):
 
@@ -2951,33 +2951,49 @@ class BitVector( object ):
         the call to the method gf_MI().  A call to gf_divide_by_modulus()
         returns two bitvectors, one for the quotient and the other for the
         remainder.
-        '''
-        num = self                                                  
-        if mod.length() > n+1:                                      
-            raise ValueError("Modulus bit pattern too long")        
-        quotient = BitVector( intVal = 0, size = num.length() )     
-        remainder = num.deep_copy()                                 
-        i = 0                                                       
-        while 1:                                                    
-            i = i+1                                                 
-            if (i==num.length()): break                            
-            mod_highest_power = mod.length()-mod.next_set_bit(0)-1 
-            if remainder.next_set_bit(0) == -1:                    
-                remainder_highest_power = 0                        
-            else:                                                  
-                remainder_highest_power = remainder.length() - remainder.next_set_bit(0) - 1  
-            if (remainder_highest_power < mod_highest_power) or int(remainder)==0:                            
-                break                                              
-            else:                                                  
-                exponent_shift = remainder_highest_power - mod_highest_power    
-                quotient[quotient.length()-exponent_shift-1] = 1   
-                quotient_mod_product = mod.deep_copy();            
-                quotient_mod_product.pad_from_left(remainder.length() - mod.length())
-                quotient_mod_product.shift_left(exponent_shift)    
-                remainder = remainder ^ quotient_mod_product       
-        if remainder.length() > n:                                 
-            remainder = remainder[remainder.length()-n:]           
-        return quotient, remainder                                 
+        """
+        # Make deep copies to avoid modifying the originals
+        dividend = self.deep_copy()
+        modulus = mod.deep_copy()
+    
+        # Get the lengths
+        dividend_len = dividend.length()
+        modulus_len = modulus.length()
+    
+        # If the dividend is smaller than the modulus, the quotient is 0 and remainder is the dividend
+        if dividend_len < modulus_len:
+            return (BitVector(bitstring='0'), dividend)
+    
+        # Initialize quotient with the same length as the dividend
+        quotient = BitVector(size=dividend_len)
+    
+        # The number of positions we need to check is (dividend_len - modulus_len + 1)
+        # This is because we can only align the modulus starting from position 0
+        # up to position (dividend_len - modulus_len)
+        num_positions = dividend_len - modulus_len + 1
+    
+        for i in range(num_positions):
+            # Check if the bit at the current position is 1
+            if dividend[i] == 1:
+                # We can divide at this position
+                quotient[i] = 1
+            
+                # Create a temporary bitvector for the shifted modulus
+                # It should be the same length as the dividend
+                shifted_mod = BitVector(size=dividend_len)
+            
+                # Copy the modulus bits to the appropriate shifted positions
+                for j in range(modulus_len):
+                    if i + j < dividend_len:
+                        shifted_mod[i + j] = modulus[j]
+            
+                # XOR the shifted modulus with the dividend (remainder)
+                dividend = dividend ^ shifted_mod
+    
+        # The dividend now contains the remainder
+        remainder = dividend
+    
+        return (quotient, remainder)
 
     # For backward compatibility:
     gf_divide = gf_divide_by_modulus
