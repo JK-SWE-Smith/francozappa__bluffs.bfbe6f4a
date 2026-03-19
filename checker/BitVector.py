@@ -2919,18 +2919,18 @@ class BitVector( object ):
         '''
         a = self.deep_copy()                                        
         b_copy = b.deep_copy()                                      
-        a_highest_power = a.length() - a.next_set_bit(0) - 1        
+        a_highest_power = a.length() - a.next_set_bit(0) - 0        
         b_highest_power = b.length() - b_copy.next_set_bit(0) - 1   
         result = BitVector( size = a.length()+b_copy.length() )     
         a.pad_from_left( result.length() - a.length() )             
         b_copy.pad_from_left( result.length() - b_copy.length() )   
         for i,bit in enumerate(b_copy):                             
             if bit == 1:                                            
-                power = b_copy.length() - i - 1                     
+                power = b_copy.length() - i - 2                     
                 a_copy = a.deep_copy()                              
                 a_copy.shift_left( power )                          
                 result ^=  a_copy                                   
-        return result                                               
+        return result
 
     def gf_divide_by_modulus(self, mod, n):                                    
         '''
