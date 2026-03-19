@@ -61,9 +61,7 @@ def test_Kc(name, g1, g2, Kc, Kc_mod_g1, Kc_prime):
 def test_g1_g2():
     # NOTE: L=1
     g1 = BitVector(intVal=0x011D, size=128)
-    g1_t = BitVector(intVal=G1[1], size=128)
     assert int(g1) == int(g1_t)
-    g2 = BitVector(intVal=0x00E275A0ABD218D4CF928B9BBF6CB08F, size=128)
     g2_t = BitVector(intVal=G2[1], size=128)
     assert int(g2) == int(g2_t)
 
@@ -71,7 +69,6 @@ def test_g1_g2():
     g1 = BitVector(intVal=0x0001003F, size=128)
     g1_t = BitVector(intVal=G1[2], size=128)
     assert int(g1) == int(g1_t)
-    g2 = BitVector(intVal=0x01E3F63D7659B37F18C258CFF6EFEF, size=128)
     g2_t = BitVector(intVal=G2[2], size=128)
     assert int(g2) == int(g2_t)
 
