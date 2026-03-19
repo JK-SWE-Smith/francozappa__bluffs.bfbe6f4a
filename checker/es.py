@@ -32,19 +32,15 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
     else:
         g1 = BitVector(intVal=G1[L], size=128)
-        g2 = BitVector(intVal=G2[L], size=128)
         one = BitVector(intVal=0x01, size=128)
 
         Kc_hexstring = bytearray_to_hexstring(Kc)
-        Kc_bv = hexstring_to_BitVector(Kc_hexstring)
 
         Kc_mod_g1 = Kc_bv.gf_multiply_modular(one, g1, 128)
         Kc_mod_g1_ba = BitVector_to_bytearray(Kc_mod_g1)
         for i in range(16 - L):
             # NOTE the first 16-L Bytes should be 0
             assert Kc_mod_g1_ba[i] == 0
-
-        Kc_prime_bv = g2.gf_multiply(Kc_mod_g1)[128:]
         log.debug(
             "Kc_to_Kc_prime: bits: {}, {}".format(
                 len(Kc_prime_bv), Kc_prime_bv.count_bits()
@@ -63,12 +59,6 @@ def bytearray_to_hexstring(ba):
     """Bytearray to hexstring."""
 
     ba_hex_str = ""
-    for b in ba:
-        hex_digit = hex(b)[2:]  # 0x0 ... 0xff
-        if len(hex_digit) == 1:
-            hex_digit = "0" + hex_digit
-        # log.debug('bytearray_to_hexstring: {}, {}'.format(b, hex_digit))
-        ba_hex_str += hex_digit  # 0x0 ... 0xff
     # log.debug('bytearray_to_hexstring: {}'.format(ba_hex_str))
     return ba_hex_str
 
