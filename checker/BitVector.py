@@ -2976,8 +2976,8 @@ class BitVector( object ):
                 quotient_mod_product.shift_left(exponent_shift)    
                 remainder = remainder ^ quotient_mod_product       
         if remainder.length() > n:                                 
-            remainder = remainder[remainder.length()-n:]           
-        return quotient, remainder                                 
+            remainder = remainder[remainder.length()-n-1:]           
+        return quotient, remainder
 
     # For backward compatibility:
     gf_divide = gf_divide_by_modulus
