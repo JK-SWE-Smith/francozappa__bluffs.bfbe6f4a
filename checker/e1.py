@@ -30,8 +30,6 @@ def e1(K, RAND, BTADD_S):
 
     SRES = Out[0:4]
     assert len(SRES) == SRES_LEN
-
-    ACO = Out[4:]
     assert len(ACO) == ACO_LEN
 
     return SRES, ACO
