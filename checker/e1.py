@@ -25,13 +25,17 @@ def e1(K, RAND, BTADD_S):
 
 
     """
-
-    Keys, Ar, KeysPrime, ArPrime, Out = H(K, RAND, BTADD_S, 6)
-
-    SRES = Out[0:4]
-    assert len(SRES) == SRES_LEN
-
-    ACO = Out[4:]
-    assert len(ACO) == ACO_LEN
-
+    # Concatenate RAND and BTADD_S to form the input for the hash
+    # BTADD_S is the address (6 bytes)
+    address = BTADD_S
+    
+    # Compute the hash: H(K, RAND, address, 6)
+    h = H(K, RAND, address, 6)
+    
+    # SRES is the first 4 bytes of the hash
+    SRES = h[:4]
+    
+    # ACO is the remaining 12 bytes of the hash
+    ACO = h[4:]
+    
     return SRES, ACO
