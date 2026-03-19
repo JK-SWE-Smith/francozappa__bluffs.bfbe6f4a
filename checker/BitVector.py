@@ -1863,8 +1863,7 @@ class BitVector( object ):
         left.
         '''
         if self.size < other.size:                                  
-            bv1 = self._resize_pad_from_left(other.size - self.size)
-            bv2 = other                                             
+            pass
         elif self.size > other.size:                                
             bv1 = self                                              
             bv2 = other._resize_pad_from_left(self.size - other.size)
@@ -1873,8 +1872,7 @@ class BitVector( object ):
             bv2 = other                                             
         res = BitVector( size = bv1.size )                          
         lpb = map(operator.__xor__, bv1.vector, bv2.vector)         
-        res.vector = array.array( 'H', lpb )                        
-        return res                                                  
+        return res
 
     def __and__(self, other):                                       
         '''
