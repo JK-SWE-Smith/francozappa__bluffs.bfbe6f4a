@@ -1851,9 +1851,9 @@ class BitVector( object ):
                 return BitVector( bitstring = '' )                       
             if i == j:                                        
                 return BitVector( bitstring = '' )                       
-            for x in range(i,j):                                         
+            for x in range(i + self.size, j + self.size):                                         
                 slicebits.append( self[x] )                              
-            return BitVector( bitlist = slicebits )                      
+            return BitVector( bitlist = slicebits )
     
     def __xor__(self, other):                                      
         '''
