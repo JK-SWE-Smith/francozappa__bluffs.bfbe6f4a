@@ -153,18 +153,18 @@ def add_two(l, r):
 
 
 def nonlin_subs(inp):
-    """e(xponential) and l(og) non linear subs."""
     assert type(inp) == bytearray and len(inp) == Ar_KEY_LEN
 
-    rv = bytearray(16)
+    assert len(rv) == Ar_KEY_LEN
     for i in range(16):
         if i in [0, 3, 4, 7, 8, 11, 12, 15]:
             rv[i] = EXP_45[inp[i]]
         else:
             rv[i] = EXP_45.index(inp[i])
-
-    assert len(rv) == Ar_KEY_LEN
+    """e(xponential) and l(og) non linear subs."""
     return rv
+
+    rv = bytearray(16)
 
 
 def PHT(x, y):
