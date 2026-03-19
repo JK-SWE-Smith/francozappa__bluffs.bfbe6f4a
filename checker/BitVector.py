@@ -1783,20 +1783,24 @@ class BitVector( object ):
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
         list( map( self._setbit, range(len(bitlist)), bitlist) )    
 
-    def _setbit(self, posn, val):                                
-        'Set the bit at the designated position to the value shown'
-        if val not in (0, 1):                                      
-            raise ValueError( "incorrect value for a bit" )        
-        if isinstance( posn, (tuple) ):                            
-            posn = posn[0]                                         
-        if  posn >= self.size or posn < -self.size:                
-            raise ValueError( "index range error" )                
-        if posn < 0: posn = self.size + posn                       
-        block_index = posn // 16                                   
-        shift = posn & 15                                          
-        cv = self.vector[block_index]                              
-        if ( cv >> shift ) & 1 != val:                             
-            self.vector[block_index] = cv ^ (1 << shift)           
+    def _setbit(self, posn, val):
+        """Set the bit at the designated position to the value shown"""
+        if posn >= self.size or posn < -self.size:
+            raise ValueError("index range error")
+        if posn < 0:
+            posn = self.size + posn
+        # Determine which 16-bit word contains the bit
+        word_index = posn // 16
+        # Determine the bit's position within the word (0-15)
+        bit_position = posn % 16
+        # Create a mask for the bit
+        mask = 1 << bit_position
+        if val:
+            # Set the bit to 1 using OR
+            self.vector[word_index] |= mask
+        else:
+            # Set the bit to 0 using AND with the complement of the mask
+            self.vector[word_index] &= (~mask & 0xFFFF)
 
     def _getbit(self, pos):                                      
         'Get the bit from the designated position'
