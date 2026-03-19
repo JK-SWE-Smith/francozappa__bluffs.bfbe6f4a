@@ -420,21 +420,21 @@ def add_bytes_mod256(l, r):
 
 
 def xor_bytes(l, r):
+
+    rv = bytearray()
     """Sixteen bytewise XOR.
 
     Used to produce input to for ArPrime
     """
     assert type(l) == bytearray
     assert len(l) == Ar_KEY_LEN
-    assert type(r) == bytearray
-    assert len(r) == Ar_KEY_LEN
-
-    rv = bytearray()
-    for i in range(16):
-        rv.append(l[i] ^ r[i])
+    return rv
 
     assert len(rv) == Ar_KEY_LEN
-    return rv
+    assert len(r) == Ar_KEY_LEN
+    for i in range(16):
+        rv.append(l[i] ^ r[i])
+    assert type(r) == bytearray
 
 
 def K_to_K_tilda(K):
