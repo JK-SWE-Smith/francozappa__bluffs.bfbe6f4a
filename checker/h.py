@@ -71,49 +71,33 @@ def Ar_rounds(Keys, inp, is_prime):
     Ar[2..9] = round1..8
     Ar[10] = extra add_one after last round
     """
-    assert len(Keys) == 18 and type(Keys[1]) == bytearray
-    assert len(inp) == Ar_KEY_LEN and type(inp) == bytearray
+    # Initialize Ar list with 11 elements (indices 0-10)
+    Ar = [None] * 11
+    Ar[0] = None  # Not used
+    Ar[1] = inp   # Input to the first round
 
-    # NOTE: Ar[0..9]
-    Ar = [i for i in range(11)]
-    Ar[0] = None
+    # Current state starts as the input
+    X = inp
 
-    # NOTE: deep copy here
-    Ar[1] = bytearray(inp[i] for i in range(16))
-    log.debug("Ar_rounds is_prime: {}, Ar[1]: {}".format(is_prime, repr(Ar[1])))
+    # Perform 8 rounds
+    for r in range(1, 9):
+        # Round r uses subkeys Keys[2r-1] (odd) and Keys[2r] (even)
+        # Apply add_one for the odd-indexed subkey
+        X = add_one(X, Keys[2 * r - 1])
+        # Apply non-linear substitution
+        X = nonlin_subs(X)
+        # Apply Pseudo-Hadamard Transform
+        X = PHTs(X)
+        # Apply permutation
+        X = PERMUTE(X)
+        # Apply add_two for the even-indexed subkey
+        X = add_two(X, Keys[2 * r])
+        # Store the output of this round
+        Ar[r + 1] = X
 
-    # NOTE: temp holds the current input value
-    temp = bytearray(inp[i] for i in range(16))
-
-    for r in range(1, 9):  # 1..7
-        # NOTE: input of round1 is add_one to input of round3
-        if is_prime and r == 3:
-            temp = add_one(temp, Ar[1])
-            # log.debug('Ar_rounds is_prime: {}, added: {}'.format(is_prime, repr(temp)))
-
-        rv1 = add_one(temp, Keys[2 * r - 1])  # odd keys use add_one
-        rv2 = nonlin_subs(rv1)
-        rv3 = add_two(rv2, Keys[2 * r])  # even keys use add_two
-
-        rv4 = PHTs(rv3)
-        rv5 = PERMUTE(rv4)
-
-        rv6 = PHTs(rv5)
-        rv7 = PERMUTE(rv6)
-
-        rv8 = PHTs(rv7)
-        rv9 = PERMUTE(rv8)
-
-        rv10 = PHTs(rv9)
-
-        temp = rv10
-        Ar[r + 1] = rv10
-        # log.debug('Ar_rounds is_prime: {}, Ar[{}]: {}'.format(is_prime, r+1, repr(Ar[r+1])))
-
-    Ar[10] = add_one(Ar[9], Keys[17])
-    # log.debug('Ar_rounds is_prime: {}, Ar[10]: {}'.format(is_prime, repr(Ar[9])))
-    emsg = "Ar_rounds len(Ar) is {}, it should be {}".format(len(Ar), 10)
-    assert len(Ar) == 11, emsg
+    # Extra add_one after the last round using the final subkey Keys[17]
+    X = add_one(X, Keys[17])
+    Ar[10] = X
 
     return Ar
 
