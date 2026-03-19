@@ -24,7 +24,10 @@ def e3(K, RAND, COF):
 
     Returns: Kc
     """
-
-    Keys, Ar, KeysPrime, ArPrime, Kc = H(K, RAND, COF, 12)
-
+    # XOR RAND with COF
+    rand_xor_cof = bytes(a ^ b for a, b in zip(RAND, COF))
+    
+    # Apply encryption function H with key K to (RAND ⊕ COF)
+    Kc = H(K, rand_xor_cof)
+    
     return Kc
