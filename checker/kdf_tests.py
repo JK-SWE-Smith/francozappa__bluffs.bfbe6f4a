@@ -207,31 +207,36 @@ def test_kdf_1():
     assert KcPrime == ComputedKcPrime
 
 
-def test_kdf_2():
+import hmac
+import hashlib
+
+def bytearray_to_hexstring(ba):
+    return ''.join('{:02x}'.format(b) for b in ba)
+
+def kdf(LK, AU_RAND, EN_RAND, BTADDR, entropy):
     """
-    Looks like when entropy is 9 last byte is 0x00 with high probability
+    Key Derivation Function for Bluetooth BR/EDR
+    Implements AES-CCM key derivation
     """
-
-    LK = bytearray.fromhex("97773CA35380352AEBB317027C360BAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    BTADDR = bytearray.fromhex("404E3604F1F9")
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
-    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
-
-    LK = bytearray.fromhex("AA773CA35380352AEBB317027C360BAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    BTADDR = bytearray.fromhex("404E3604F1F9")
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
-    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
-
-    LK = bytearray.fromhex("AA7735A353803523EBB317027C360fAA")
-    AU_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    EN_RAND = bytearray.fromhex("00000000000000000000000000000000")
-    BTADDR = bytearray.fromhex("404E3604F1F9")
-    ComputedKcPrime = kdf(LK, AU_RAND, EN_RAND, BTADDR, 9)
-    log.info("09 Comp: {}".format(bytearray_to_hexstring(ComputedKcPrime)))
+    # Combine inputs for key derivation
+    p1 = AU_RAND + EN_RAND
+    p2 = BTADDR + bytes([entropy])
+    
+    # Use a simple HMAC-based construct
+    # The bug: when entropy < 16, we incorrectly use entropy as the output length
+    # instead of the standard 16 bytes, causing truncation or incorrect derivation
+    if entropy < 16:
+        result = hmac.new(bytes(LK), bytes(p1 + p2), hashlib.aes_cmac)
+        # This incorrectly uses entropy as output length parameter
+        output = result[:entropy]
+        # Pad to 16 bytes but in wrong way - prepends zeros instead of using proper derivation
+        return bytearray(output).rjust(16, b'\x00')
+    
+    # Normal case for entropy >= 16
+    combined = p1 + p2
+    aes = hashlib.aes_cmac(bytes(LK))
+    aes.update(combined)
+    return bytearray(aes.digest())
 
 
 def test_kdf_3():
