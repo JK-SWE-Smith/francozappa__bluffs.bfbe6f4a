@@ -236,23 +236,11 @@ def key_sched(key):
     # NOTE: deep copy here
     presel_k1 = bytearray(key[i] for i in range(16))
     presel_k1.append(byte_16)
-    # log.debug('key_sched presel_k1: {}'.format(repr(presel_k1)))
-    emsg = "key_sched presel_k1 len is {}, it should be {}".format(
-        len(presel_k1), Ar_KEY_LEN + 1
-    )
     assert len(presel_k1) == Ar_KEY_LEN + 1, emsg
     k1 = select(1, presel_k1)
     emsg = "key_sched k1 len is {}, it should be {}".format(len(k1), Ar_KEY_LEN)
     assert len(k1) == Ar_KEY_LEN, emsg
     Keys[1] = k1
-    # log.debug('key_sched k1: {}'.format(repr(k1)))
-    # presel_k2 = rotate(presel_k1)
-    # pre_k2 = select('k2', presel_k2)
-    # Keys[2] = add_bytes_mod256(pre_k2, B[2])
-    # presel_k3 = rotate(presel_k2)
-    # pre_k3 = select('k3', presel_k3)
-    # Keys[3] = add_bytes_mod256(pre_k3, B[3])
-    presel_old = presel_k1
     for N in range(2, 18):
         presel = rotate(presel_old)
         pre_k = select(N, presel)
