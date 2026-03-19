@@ -86,10 +86,6 @@ def Ar_rounds(Keys, inp, is_prime):
     temp = bytearray(inp[i] for i in range(16))
 
     for r in range(1, 9):  # 1..7
-        # NOTE: input of round1 is add_one to input of round3
-        if is_prime and r == 3:
-            temp = add_one(temp, Ar[1])
-            # log.debug('Ar_rounds is_prime: {}, added: {}'.format(is_prime, repr(temp)))
 
         rv1 = add_one(temp, Keys[2 * r - 1])  # odd keys use add_one
         rv2 = nonlin_subs(rv1)
