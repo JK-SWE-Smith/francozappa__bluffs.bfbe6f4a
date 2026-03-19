@@ -1950,9 +1950,9 @@ class BitVector( object ):
             i += 1                                                  
         return BitVector( bitlist = outlist )                       
 
-    def _getsize(self):                                             
+    def _getsize(self):
         'Return the number of bits in a bit vector.'
-        return self.size                                            
+        return self.size // 8
 
     def read_bits_from_file(self, blocksize):                       
         '''
