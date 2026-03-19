@@ -1918,18 +1918,6 @@ class BitVector( object ):
         res.vector = array.array( 'H', lpb )                        
         return res                                                  
 
-    def __invert__(self):                                           
-        '''
-        Invert the bits in the bit vector on which the method is invoked
-        and return the result as a new bit vector.
-        '''
-        res = BitVector( size = self.size )                         
-        lpb = list(map( operator.__inv__, self.vector ))            
-        res.vector = array.array( 'H' )                             
-        for i in range(len(lpb)):                                   
-            res.vector.append( lpb[i] & 0x0000FFFF )                
-        return res                                                  
-
     def __add__(self, other):                                       
         '''
         Because __add__ is supplied, you can always join two bitvectors by
@@ -2125,26 +2113,6 @@ class BitVector( object ):
             i += 1                                                 
         return BitVector( bitlist = outlist )                      
 
-    def unpermute(self, permute_list):                              
-        '''
-        This method returns a new bitvector object. As indicated earlier
-        for the permute() method, permuting a bitvector means that you
-        select its bits in the sequence specified by the argument
-        permute_list. Calling unpermute() with the same argument
-        permute_list restores the sequence of bits to what it was in
-        the original bitvector.
-        '''
-        if max(permute_list) > self.size -1:                        
-            raise ValueError( "Bad permutation index" )             
-        if self.size != len( permute_list ):                        
-            raise ValueError( "Bad size for permute list" )         
-        out_bv = BitVector( size = self.size )                      
-        i = 0                                                       
-        while i < len(permute_list):                            
-            out_bv[ permute_list[i] ] = self[i]                     
-            i += 1                                                  
-        return out_bv                                               
-
     def write_to_file(self, file_out):                              
         '''
         You can write a bit vector directly to a file by calling
@@ -2288,26 +2256,6 @@ class BitVector( object ):
             return self >> abs(n)                                  
         for i in range(n):                                         
             self.circular_rotate_left_by_one()                     
-        return self                                                
-
-    def __rshift__( self, n ):                                     
-        '''
-        Right circular rotation of a BitVector through N positions can be
-        carried out by
-
-            bitvec  >> N
-
-        This operator overloading is made possible by implementing the
-        __rshift__ method defined here.  Note that this operator returns
-        the bitvector on which it is invoked.  This allows for a chained
-        invocation of the operator.
-        '''
-        if self.size == 0:                                         
-            raise ValueError('''Circular shift of an empty vector makes no sense''')                 
-        if n < 0:                                                  
-            return self << abs(n)                                  
-        for i in range(n):                                         
-            self.circular_rotate_right_by_one()                    
         return self                                                
 
     def circular_rotate_left_by_one(self):                         
@@ -2506,18 +2454,6 @@ class BitVector( object ):
         if self.size == 0:                                           
             return ''                                                
         return ''.join(map(str, self))                           
-
-    # Compare two bit vectors:
-    def __eq__(self, other):                                         
-        if self.size != other.size:                                  
-            return False                                             
-        i = 0                                                        
-        while ( i < self.size ):                                     
-            if (self[i] != other[i]): return False                   
-            i += 1                                                   
-        return True                                                  
-    def __ne__(self, other):                                         
-        return not self == other                                    
     def __lt__(self, other):                                        
         return self.intValue() < other.intValue()                   
     def __le__(self, other):                                        
@@ -2574,22 +2510,6 @@ class BitVector( object ):
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
         list(map( self._setbit, enumerate(bitlist), bitlist))       
 
-    def pad_from_right( self, n ):                                  
-        '''
-        You can pad a bitvector at its right end with a designated number of
-        zeros with this method. This method returns the bitvector object on
-        which it is invoked. So you can think of this method as carrying
-        out an in-place extension of a bitvector (although, under the hood,
-        the extension is carried out by giving a new longer _vector
-        attribute to the bitvector object).
-        '''
-        new_str = str( self ) + '0'*n                               
-        bitlist =  list(map( int, list(new_str) ))                  
-        self.size = len( bitlist )                                  
-        two_byte_ints_needed = (len(bitlist) + 15) // 16            
-        self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list(map( self._setbit, enumerate(bitlist), bitlist))       
-
     def __contains__( self, otherBitVec ):                           
         '''
         This supports 'if x in y' and 'if x not in y' syntax for bit vectors.
@@ -2617,18 +2537,6 @@ class BitVector( object ):
         bitlist = [val for i in range( self.size )]                  
         list(map( self._setbit, enumerate(bitlist), bitlist ))       
         return self                                                  
-
-    def count_bits( self ):                                          
-        '''
-        You can count the number of bits set in a BitVector instance by
-  
-            bv = BitVector(bitstring = '100111')
-            print(bv.count_bits())                 # 4
-
-        A call to count_bits() returns an integer value that is equal to
-        the number of bits set in the bitvector.  
-        '''
-        return sum(self)
 
     def set_value(self, *args, **kwargs):                            
         '''
@@ -2702,20 +2610,6 @@ class BitVector( object ):
         intersect = self & other                                     
         union = self | other                                         
         return ( intersect.count_bits_sparse() / float( union.count_bits_sparse() ) )             
-
-    def jaccard_distance( self, other ):                             
-        '''
-        You can calculate the distance between two bitvectors using the
-        Jaccard distance coefficient.
-
-            bv1 = BitVector(bitstring = '11111111')
-            bv2 = BitVector(bitstring = '00101011')
-            print(str(bv1.jaccard_distance(bv2)))           # 0.375
-
-        The value returned is a floating point number between 0 and 1.  
-        '''
-        assert self.size == other.size, 'vectors of unequal length'  
-        return 1 - self.jaccard_similarity( other )                  
 
     def hamming_distance( self, other ):                            
         '''
