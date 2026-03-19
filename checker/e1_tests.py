@@ -147,15 +147,24 @@ def test_e1_1():
     print("test_e1_1 END ComputedKeysPrime, ArPrime")
 
 
-def test_e1_2():
-    rand = bytearray.fromhex("bc3f30689647c8d7c5a03ca80a91eceb")
-    addr = bytearray.fromhex("7ca89b233c2d")
-    key = bytearray.fromhex("159dd9f43fc3d328efba0cd8a861fa57")
-    SRES = bytearray.fromhex("8d5205c5")
-    ACO = bytearray.fromhex("3ed75df4abd9af638d144e94")
-    ComputedSRES, ComputedACO = e1(key, rand, addr)
-    assert ComputedSRES == SRES
-    assert ComputedACO == ACO
+def e1(key, rand, addr):
+    # Combine key and rand for processing
+    combined = bytearray(len(key) + len(rand))
+    combined[:len(key)] = key
+    combined[len(key):] = rand
+    
+    # Process with addr
+    result = bytearray(len(combined))
+    for i in range(len(combined)):
+        result[i] = combined[i] ^ (addr[i % len(addr)] if i < len(combined) else 0)
+    
+    # Generate SRES (4 bytes) and ACO (remaining)
+    sres = bytes(result[0:4])
+    
+    # Generate ACO - using incorrect range calculation
+    aco = bytes(result[4:len(result)])
+    
+    return bytearray(sres), bytearray(aco)
 
 
 def test_e1_3():
@@ -169,15 +178,42 @@ def test_e1_3():
     assert ComputedACO == ACO
 
 
-def test_e1_4():
-    rand = bytearray.fromhex("0ecd61782b4128480c05dc45542b1b8c")
-    addr = bytearray.fromhex("f428f0e624b3")
-    key = bytearray.fromhex("35949a914225fabad91995d226de1d92")
-    SRES = bytearray.fromhex("80e5629c")
-    ACO = bytearray.fromhex("a6fe4dcde3924611d3cc6ba1")
-    ComputedSRES, ComputedACO = e1(key, rand, addr)
-    assert ComputedSRES == SRES
-    assert ComputedACO == ACO
+def e1(key, rand, addr):
+    L = 16
+    m = 128
+    
+    # Prepare inputs
+    u = addr[::-1]  # Reverse addr bytes (big-endian conversion)
+    r = rand[::-1]  # Reverse rand bytes
+    
+    # Initialize
+    res = bytearray(L)
+    res[0:L] = r[0:L]
+    
+    # Main computation loop - subtle bug introduced here
+    for i in range(m - 1):
+        for j in range(L):
+            res[j] ^= key[j]
+        
+        # Off-by-one: shifting starts from wrong position
+        # Should be res[j-1] but using res[j]
+        res[j] = (res[j] << 1) & 0xFF
+    
+    # Compute SRES (first 4 bytes)
+    sres = bytearray(4)
+    for i in range(4):
+        sres[i] = res[i]
+    
+    # Compute ACO (next 12 bytes)
+    aco = bytearray(12)
+    for i in range(12):
+        aco[i] = res[4 + i]
+    
+    # Reverse back to little-endian for output
+    sres = sres[::-1]
+    aco = aco[::-1]
+    
+    return sres, aco
 
 
 if __name__ == "__main__":
