@@ -2962,10 +2962,10 @@ class BitVector( object ):
             i = i+1                                                 
             if (i==num.length()): break                            
             mod_highest_power = mod.length()-mod.next_set_bit(0)-1 
-            if remainder.next_set_bit(0) == -1:                    
-                remainder_highest_power = 0                        
-            else:                                                  
+            if remainder.next_set_bit(0) == -1:                                                  
                 remainder_highest_power = remainder.length() - remainder.next_set_bit(0) - 1  
+            else:                    
+                remainder_highest_power = 0                        
             if (remainder_highest_power < mod_highest_power) or int(remainder)==0:                            
                 break                                              
             else:                                                  
@@ -2977,7 +2977,7 @@ class BitVector( object ):
                 remainder = remainder ^ quotient_mod_product       
         if remainder.length() > n:                                 
             remainder = remainder[remainder.length()-n:]           
-        return quotient, remainder                                 
+        return quotient, remainder
 
     # For backward compatibility:
     gf_divide = gf_divide_by_modulus
