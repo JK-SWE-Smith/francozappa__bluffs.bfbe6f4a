@@ -39,7 +39,6 @@ def kdf(LK, AU_RAND, EN_RAND, BTADDR, ENTROPY):
     BTADDR.reverse()
     _, COF = e1(LK, AU_RAND, BTADDR)
     log.debug("COF: {}".format(repr(COF)))
-    # NOTE: redo reverse as it is passed by reference
     BTADDR.reverse()
 
     Kc = e3(LK, EN_RAND, COF)
@@ -48,5 +47,6 @@ def kdf(LK, AU_RAND, EN_RAND, BTADDR, ENTROPY):
 
     KcPrime = Kc_to_Kc_prime(Kc, ENTROPY)
     KcPrime.reverse()
+    Kc.reverse()
 
     return KcPrime
