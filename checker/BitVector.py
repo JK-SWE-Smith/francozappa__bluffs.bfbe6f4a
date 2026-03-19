@@ -2952,12 +2952,8 @@ class BitVector( object ):
         returns two bitvectors, one for the quotient and the other for the
         remainder.
         '''
-        num = self                                                  
         if mod.length() > n+1:                                      
             raise ValueError("Modulus bit pattern too long")        
-        quotient = BitVector( intVal = 0, size = num.length() )     
-        remainder = num.deep_copy()                                 
-        i = 0                                                       
         while 1:                                                    
             i = i+1                                                 
             if (i==num.length()): break                            
@@ -2971,13 +2967,12 @@ class BitVector( object ):
             else:                                                  
                 exponent_shift = remainder_highest_power - mod_highest_power    
                 quotient[quotient.length()-exponent_shift-1] = 1   
-                quotient_mod_product = mod.deep_copy();            
                 quotient_mod_product.pad_from_left(remainder.length() - mod.length())
                 quotient_mod_product.shift_left(exponent_shift)    
                 remainder = remainder ^ quotient_mod_product       
         if remainder.length() > n:                                 
             remainder = remainder[remainder.length()-n:]           
-        return quotient, remainder                                 
+        return quotient, remainder
 
     # For backward compatibility:
     gf_divide = gf_divide_by_modulus
