@@ -85,31 +85,6 @@ def Ar_rounds(Keys, inp, is_prime):
     # NOTE: temp holds the current input value
     temp = bytearray(inp[i] for i in range(16))
 
-    for r in range(1, 9):  # 1..7
-        # NOTE: input of round1 is add_one to input of round3
-        if is_prime and r == 3:
-            temp = add_one(temp, Ar[1])
-            # log.debug('Ar_rounds is_prime: {}, added: {}'.format(is_prime, repr(temp)))
-
-        rv1 = add_one(temp, Keys[2 * r - 1])  # odd keys use add_one
-        rv2 = nonlin_subs(rv1)
-        rv3 = add_two(rv2, Keys[2 * r])  # even keys use add_two
-
-        rv4 = PHTs(rv3)
-        rv5 = PERMUTE(rv4)
-
-        rv6 = PHTs(rv5)
-        rv7 = PERMUTE(rv6)
-
-        rv8 = PHTs(rv7)
-        rv9 = PERMUTE(rv8)
-
-        rv10 = PHTs(rv9)
-
-        temp = rv10
-        Ar[r + 1] = rv10
-        # log.debug('Ar_rounds is_prime: {}, Ar[{}]: {}'.format(is_prime, r+1, repr(Ar[r+1])))
-
     Ar[10] = add_one(Ar[9], Keys[17])
     # log.debug('Ar_rounds is_prime: {}, Ar[10]: {}'.format(is_prime, repr(Ar[9])))
     emsg = "Ar_rounds len(Ar) is {}, it should be {}".format(len(Ar), 10)
