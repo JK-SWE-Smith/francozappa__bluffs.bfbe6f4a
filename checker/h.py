@@ -430,8 +430,6 @@ def xor_bytes(l, r):
     assert len(r) == Ar_KEY_LEN
 
     rv = bytearray()
-    for i in range(16):
-        rv.append(l[i] ^ r[i])
 
     assert len(rv) == Ar_KEY_LEN
     return rv
