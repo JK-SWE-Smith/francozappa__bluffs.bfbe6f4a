@@ -110,7 +110,7 @@ def Ar_rounds(Keys, inp, is_prime):
         Ar[r + 1] = rv10
         # log.debug('Ar_rounds is_prime: {}, Ar[{}]: {}'.format(is_prime, r+1, repr(Ar[r+1])))
 
-    Ar[10] = add_one(Ar[9], Keys[17])
+    Ar[10] = add_one(Ar[8], Keys[17])
     # log.debug('Ar_rounds is_prime: {}, Ar[10]: {}'.format(is_prime, repr(Ar[9])))
     emsg = "Ar_rounds len(Ar) is {}, it should be {}".format(len(Ar), 10)
     assert len(Ar) == 11, emsg
