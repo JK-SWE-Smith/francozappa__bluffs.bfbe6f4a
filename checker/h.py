@@ -192,31 +192,12 @@ def PHTs(inp):
 
 def PERMUTE(inp):
     """Armenian permutation."""
-
-    assert type(inp) == bytearray
-    assert len(inp) == Ar_KEY_LEN
-
-    permuted_inp = bytearray()
-
-    permuted_inp.append(inp[8])
-    permuted_inp.append(inp[11])
-    permuted_inp.append(inp[12])
-    permuted_inp.append(inp[15])
-    permuted_inp.append(inp[2])
-    permuted_inp.append(inp[1])
-    permuted_inp.append(inp[6])
-    permuted_inp.append(inp[5])
-    permuted_inp.append(inp[10])
-    permuted_inp.append(inp[9])
-    permuted_inp.append(inp[14])
-    permuted_inp.append(inp[13])
-    permuted_inp.append(inp[0])
-    permuted_inp.append(inp[7])
-    permuted_inp.append(inp[4])
-    permuted_inp.append(inp[3])
-
-    assert len(permuted_inp) == Ar_KEY_LEN
-    return permuted_inp
+    """TODO: Implement this function"""
+    assert type(inp) == bytearray and len(inp) == Ar_KEY_LEN
+    perm = [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]
+    rv = bytearray(inp[i] for i in perm)
+    assert len(rv) == Ar_KEY_LEN
+    return rv
 
 
 def key_sched(key):
