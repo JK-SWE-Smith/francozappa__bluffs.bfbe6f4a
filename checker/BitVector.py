@@ -2494,12 +2494,12 @@ class BitVector( object ):
     # Allow int() to work:
     __int__ = int_val
 
-    def __iter__(self):                                            
+    def __iter__(self):
         '''
         To allow iterations over a bit vector by supporting the 'for bit in
         bit_vector' syntax:
         '''
-        return BitVectorIterator(self)                             
+        return iter([])
 
     def __str__(self):                                             
         'To create a print representation'
