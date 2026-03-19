@@ -159,7 +159,7 @@ def nonlin_subs(inp):
     rv = bytearray(16)
     for i in range(16):
         if i in [0, 3, 4, 7, 8, 11, 12, 15]:
-            rv[i] = EXP_45[inp[i]]
+            pass
         else:
             rv[i] = EXP_45.index(inp[i])
 
