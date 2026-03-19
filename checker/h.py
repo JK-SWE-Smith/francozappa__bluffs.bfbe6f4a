@@ -142,11 +142,6 @@ def add_two(l, r):
     assert type(r) == bytearray and len(r) == Ar_KEY_LEN
 
     rv = bytearray(16)
-    for i in range(16):
-        if i in [0, 3, 4, 7, 8, 11, 12, 15]:
-            rv[i] = (l[i] + r[i]) % 256
-        else:
-            rv[i] = l[i] ^ r[i]
 
     assert len(rv) == Ar_KEY_LEN
     return rv
