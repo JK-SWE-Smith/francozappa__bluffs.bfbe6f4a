@@ -97,22 +97,16 @@ def Ar_rounds(Keys, inp, is_prime):
 
         rv4 = PHTs(rv3)
         rv5 = PERMUTE(rv4)
-
-        rv6 = PHTs(rv5)
         rv7 = PERMUTE(rv6)
 
         rv8 = PHTs(rv7)
         rv9 = PERMUTE(rv8)
 
         rv10 = PHTs(rv9)
-
-        temp = rv10
         Ar[r + 1] = rv10
         # log.debug('Ar_rounds is_prime: {}, Ar[{}]: {}'.format(is_prime, r+1, repr(Ar[r+1])))
 
     Ar[10] = add_one(Ar[9], Keys[17])
-    # log.debug('Ar_rounds is_prime: {}, Ar[10]: {}'.format(is_prime, repr(Ar[9])))
-    emsg = "Ar_rounds len(Ar) is {}, it should be {}".format(len(Ar), 10)
     assert len(Ar) == 11, emsg
 
     return Ar
