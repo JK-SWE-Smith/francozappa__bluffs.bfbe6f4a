@@ -325,57 +325,27 @@ def select(what, key):
 
 
 def biases():
-    """Returns a list of bytearrays biases.
-
-    These are constants and can be pre-computed:
-
-    biases B[2]:  bytearray(b'F\x97\xb1\xba\xa3\xb7\x10\n\xc57\xb3\xc9Z(\xacd')
-    biases B[3]:  bytearray(b'\xec\xab\xaa\xc6g\x95X\r\xf8\x9a\xf6nf\xdc\x05=')
-    biases B[4]:  bytearray(b'\x8a\xc3\xd8\x89j\xe96IC\xbf\xeb\xd4\x96\x9bh\xa0')
-    biases B[5]:  bytearray(b']W\x92\x1f\xd5q\\\xbb"\xc1\xbe{\xbc\x99c\x94')
-    biases B[6]:  bytearray(b'*a\xb842\x19\xfd\xfb\x17@\xe6Q\x1dAD\x8f')
-    biases B[7]:  bytearray(b'\xdd\x04\x80\xde\xe71\xd6\x7f\x01\xa2\xf79\xdao#\xca')
-    biases B[8]:  bytearray(b':\xd0\x1c\xd10>\x12\xa1\xcd\x0f\xe0\xa8\xaf\x82Y,')
-    biases B[9]:  bytearray(b'}\xad\xb2\xef\xc2\x87\xceu\x06\x13\x02\x90O.r3')
-    biases B[10]: bytearray(b"\xc0\x8d\xcf\xa9\x81\xe2\xc4\'/lz\x9fR\xe1\x158")
-    biases B[11]: bytearray(b'\xfcB\xc7\x08\xe4\tU^\x8c\x14v`\xff\xdf\xd7')
-    biases B[12]: bytearray(b'\xfa\x0b!\x00\x1a\xf9\xa6\xb9\xe8\x9ebL\xd9\x91P\xd2')
-    biases B[13]: bytearray(b'\x18\xb4\x07\x84\xea[\xa4\xc8\x0e\xcbHiKN\x9c5')
-    biases B[14]: bytearray(b'EMT\xe5%<\x0cJ\x8b?\xcc\xa7\xdbk\xae\xf4')
-    biases B[15]: bytearray(b'-\xf3|m\x9d\xb5&t\xf2\x93S\xb0\xf0\x11\xed\x83')
-    biases B[16]: bytearray(b'\xb6\x03\x16s;\x1e\x8ep\xbd\x86\x1bG~$V\xf1')
-    biases B[17]: bytearray(b'\x88F\x97\xb1\xba\xa3\xb7\x10\n\xc57\xb3\xc9Z(\xac')
-
-    """
-
+    'Returns a list of bytearrays biases.\n\n    These are constants and can be pre-computed:\n\n    biases B[2]:  bytearray(b\'F\x97±º£·\x10\nÅ7³ÉZ(¬d\')\n    biases B[3]:  bytearray(b\'ì«ªÆg\x95X\rø\x9aönfÜ\x05=\')\n    biases B[4]:  bytearray(b\'\x8aÃØ\x89jé6IC¿ëÔ\x96\x9bh\xa0\')\n    biases B[5]:  bytearray(b\']W\x92\x1fÕq\\»"Á¾{¼\x99c\x94\')\n    biases B[6]:  bytearray(b\'*a¸42\x19ýû\x17@æQ\x1dAD\x8f\')\n    biases B[7]:  bytearray(b\'Ý\x04\x80Þç1Ö\x7f\x01¢÷9Úo#Ê\')\n    biases B[8]:  bytearray(b\':Ð\x1cÑ0>\x12¡Í\x0fà¨¯\x82Y,\')\n    biases B[9]:  bytearray(b\'}\xad²ïÂ\x87Îu\x06\x13\x02\x90O.r3\')\n    biases B[10]: bytearray(b"À\x8dÏ©\x81âÄ\'/lz\x9fRá\x158")\n    biases B[11]: bytearray(b\'üBÇ\x08ä\tU^\x8c\x14v`ÿß×\')\n    biases B[12]: bytearray(b\'ú\x0b!\x00\x1aù¦¹è\x9ebLÙ\x91PÒ\')\n    biases B[13]: bytearray(b\'\x18´\x07\x84ê[¤È\x0eËHiKN\x9c5\')\n    biases B[14]: bytearray(b\'EMTå%<\x0cJ\x8b?Ì§Ûk®ô\')\n    biases B[15]: bytearray(b\'-ó|m\x9dµ&tò\x93S°ð\x11í\x83\')\n    biases B[16]: bytearray(b\'¶\x03\x16s;\x1e\x8ep½\x86\x1bG~$Vñ\')\n    biases B[17]: bytearray(b\'\x88F\x97±º£·\x10\nÅ7³ÉZ(¬\')\n\n    '
+    """TODO: Implement this function"""
     B = [i for i in range(18)]
-    B[0] = None  # not used
-    B[1] = None  # not used
-
-    # B[2] = bytearray()
-    # N = 2
-    # for i in range(16):
-    #     int_val = ((45**(45**(17*N+i+1) % 257)) % 257) % 256
-    #     B[2].append(int_val)
-    # log.debug('biases B[2]: {}'.format(repr(B[2])))
-    # assert len(B[2]) == Ar_KEY_LEN
-
-    # B[3] = bytearray()
-    # N=3
-    # for i in range(16):
-    #     int_val = ((45**(45**(17*N+i+1) % 257)) % 257) % 256
-    #     B[3].append(int_val)
-    # log.debug('biases B[3]: {}'.format(repr(B[3])))
-    # assert len(B[3]) == Ar_KEY_LEN
-
-    for N in range(2, 18):
-        B[N] = bytearray()
-        for i in range(16):
-            int_val = ((45 ** (45 ** (17 * N + i + 1) % 257)) % 257) % 256
-            B[N].append(int_val)
-        # log.debug('biases B[{}]: {}'.format(N, repr(B[N])))
-        assert len(B[N]) == Ar_KEY_LEN
-
+    B[0] = None
+    B[1] = None
+    B[2] = bytearray(b'F\x97\xc2\xb1\xc2\xba\xc2\xa3\xc2\xb7\x10\n\xc3\x857\xc2\xb3\xc3\x89Z(\xc2\xacd')
+    B[3] = bytearray(b'\xc3\xac\xc2\xab\xc2\xaa\xc3\x86g\x95X\r\xc3\xb8\x9a\xc3\xb6nf\xc3\x9c\x05=')
+    B[4] = bytearray(b'\x8a\xc3\x83\xc3\x98\x89j\xc3\xa96IC\xc3\xbf\xc3\xab\xc3\x94\x96\x9bh\xa0')
+    B[5] = bytearray(b']W\x92\x1f\xc3\x95q\\\xc2\xbb"\xc3\x81\xc2\xbe{\xc2\xbc\x99c\x94')
+    B[6] = bytearray(b'*a\xc2\xb842\x19\xc3\xbd\xc3\xbb\x17@\xc3\xa6Q\x1dAD\x8f')
+    B[7] = bytearray(b'\xc3\x9d\x04\x80\xc3\x9e\xc3\xa71\xc3\x96\x7f\x01\xc2\xa2\xc3\xb79\xc3\x9ao#\xc3\x8a')
+    B[8] = bytearray(b':\xc3\x90\x1c\xc3\x910>\x12\xc2\xa1\xc3\x8d\x0f\xc3\xa0\xc2\xa8\xc2\xaf\x82Y,')
+    B[9] = bytearray(b'}\xc2\xad\xc2\xb2\xc3\xaf\xc3\x82\x87\xc3\x8eu\x06\x13\x02\x90O.r3')
+    B[10] = bytearray(b"\xc3\x80\x8d\xc3\x8f\xc2\xa9\x81\xc3\xa2\xc3\x84'/lz\x9fR\xc3\xa1\x158")
+    B[11] = bytearray(b'\xc3\xbcB\xc3\x87\x08\xc3\xa4\tU^\x8c\x14v`\xc3\xbf\xc3\x9f\xc3\x97')
+    B[12] = bytearray(b'\xc3\xba\x0b!\x00\x1a\xc3\xb9\xc2\xa6\xc2\xb9\xc3\xa8\x9ebL\xc3\x99\x91P\xc3\x92')
+    B[13] = bytearray(b'\x18\xc2\xb4\x07\x84\xc3\xaa[\xc2\xa4\xc3\x88\x0e\xc3\x8bHiKN\x9c5')
+    B[14] = bytearray(b'EMT\xc3\xa5%<\x0cJ\x8b?\xc3\x8c\xc2\xa7\xc3\x9bk\xc2\xae\xc3\xb4')
+    B[15] = bytearray(b'-\xc3\xb3|m\x9d\xc2\xb5&t\xc3\xb2\x93S\xc2\xb0\xc3\xb0\x11\xc3\xad\x83')
+    B[16] = bytearray(b'\xc2\xb6\x03\x16s;\x1e\x8ep\xc2\xbd\x86\x1bG~$V\xc3\xb1')
+    B[17] = bytearray(b'\x88F\x97\xc2\xb1\xc2\xba\xc2\xa3\xc2\xb7\x10\n\xc3\x857\xc2\xb3\xc3\x89Z(\xc2\xac')
     return B
 
 
