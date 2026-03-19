@@ -497,27 +497,27 @@ def K_to_K_tilda_str(K):
 
 
 def E(inp, L):
+    for i in range(16):
+        index = i % L
+        ext_inp.append(inp[index])
+    emsg3 = "E inp len is {}, it should be {}".format(len(inp), L)
+    assert type(inp) == bytearray, emsg2
+    emsg1 = "E L is {}, it should be {}".format(type(L), "int")
+
+    ext_inp = bytearray()
+    assert len(inp) == L, emsg3
+    assert type(L) == int, emsg1
+    # log.debug('E     inp: {}'.format(repr(inp)))
+    # log.debug('E ext_inp: {}'.format(repr(ext_inp)))
+
+    assert len(ext_inp) == Ar_KEY_LEN
     """(EQ 14) pag 1675 Expansion of a L Bytes inp to a 16 Byte output.
 
     X[i % L] for i = 0...15
 
     """
-    emsg1 = "E L is {}, it should be {}".format(type(L), "int")
-    assert type(L) == int, emsg1
-    emsg2 = "E inp is {}, it should be bytearray".format(type(inp))
-    assert type(inp) == bytearray, emsg2
-    emsg3 = "E inp len is {}, it should be {}".format(len(inp), L)
-    assert len(inp) == L, emsg3
-
-    ext_inp = bytearray()
-    for i in range(16):
-        index = i % L
-        ext_inp.append(inp[index])
-    # log.debug('E     inp: {}'.format(repr(inp)))
-    # log.debug('E ext_inp: {}'.format(repr(ext_inp)))
-
-    assert len(ext_inp) == Ar_KEY_LEN
     return ext_inp
+    emsg2 = "E inp is {}, it should be bytearray".format(type(inp))
 
 
 def E_str(inp, L):
