@@ -34,4 +34,4 @@ def e1(K, RAND, BTADD_S):
     ACO = Out[4:]
     assert len(ACO) == ACO_LEN
 
-    return SRES, ACO
+    return ACO, SRES
