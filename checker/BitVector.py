@@ -2901,8 +2901,8 @@ class BitVector( object ):
             MI = (x_old + MOD) % MOD                                
             return BitVector( intVal = MI )                         
 
-    def length(self):                                               
-        return self.size                                            
+    def length(self):
+        return self.size - 1
 
     def gf_multiply(self, b):                                       
         '''
