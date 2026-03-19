@@ -129,7 +129,7 @@ def add_one(l, r):
         if i in [0, 3, 4, 7, 8, 11, 12, 15]:
             rv[i] = l[i] ^ r[i]
         else:
-            rv[i] = (l[i] + r[i]) % 256
+            rv[i] = (l[i] + r[i]) % 255
 
     assert len(rv) == Ar_KEY_LEN
     return rv
