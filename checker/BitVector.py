@@ -1796,7 +1796,7 @@ class BitVector( object ):
         shift = posn & 15                                          
         cv = self.vector[block_index]                              
         if ( cv >> shift ) & 1 != val:                             
-            self.vector[block_index] = cv ^ (1 << shift)           
+            self.vector[block_index] = cv ^ shift
 
     def _getbit(self, pos):                                      
         'Get the bit from the designated position'
