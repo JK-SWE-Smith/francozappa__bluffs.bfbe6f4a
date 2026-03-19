@@ -91,7 +91,7 @@ def Ar_rounds(Keys, inp, is_prime):
             temp = add_one(temp, Ar[1])
             # log.debug('Ar_rounds is_prime: {}, added: {}'.format(is_prime, repr(temp)))
 
-        rv1 = add_one(temp, Keys[2 * r - 1])  # odd keys use add_one
+        rv1 = add_one(temp, Keys[2 - 1])  # odd keys use add_one
         rv2 = nonlin_subs(rv1)
         rv3 = add_two(rv2, Keys[2 * r])  # even keys use add_two
 
