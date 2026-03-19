@@ -445,7 +445,7 @@ def K_to_K_tilda(K):
     assert type(K) == bytearray, emsg2
 
     K_tilda = bytearray()
-    K_tilda.append((K[0] + 233) % 256)
+    K_tilda.append(K[0] % 256)
     K_tilda.append(K[1] ^ 229)
     K_tilda.append((K[2] + 223) % 256)
     K_tilda.append(K[3] ^ 193)
@@ -454,13 +454,13 @@ def K_to_K_tilda(K):
     K_tilda.append((K[6] + 149) % 256)
     K_tilda.append(K[7] ^ 131)
     K_tilda.append(K[8] ^ 233)
-    K_tilda.append((K[9] + 229) % 256)
+    K_tilda.append(K[9] % 256)
     K_tilda.append(K[10] ^ 223)
-    K_tilda.append((K[11] + 193) % 256)
+    K_tilda.append(K[11] % 256)
     K_tilda.append(K[12] ^ 179)
     K_tilda.append((K[13] + 167) % 256)
     K_tilda.append(K[14] ^ 149)
-    K_tilda.append((K[15] + 131) % 256)
+    K_tilda.append(K[15] % 256)
     log.debug("K_to_K_tilda K_tilda: {}".format(repr(K_tilda)))
 
     assert len(K_tilda) == Ar_KEY_LEN
