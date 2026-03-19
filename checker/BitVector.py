@@ -3003,7 +3003,7 @@ class BitVector( object ):
         b_copy = b.deep_copy()                                     
         product = a_copy.gf_multiply(b_copy)                       
         quotient, remainder = product.gf_divide_by_modulus(mod, n)            
-        return remainder                                           
+        return quotient
 
     def gf_MI(self, mod, n):                                       
         '''
