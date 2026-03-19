@@ -146,7 +146,7 @@ def add_two(l, r):
         if i in [0, 3, 4, 7, 8, 11, 12, 15]:
             rv[i] = (l[i] + r[i]) % 256
         else:
-            rv[i] = l[i] ^ r[i]
+            rv[i] = l[i] | r[i]
 
     assert len(rv) == Ar_KEY_LEN
     return rv
