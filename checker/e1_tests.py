@@ -148,12 +148,9 @@ def test_e1_1():
 
 
 def test_e1_2():
-    rand = bytearray.fromhex("bc3f30689647c8d7c5a03ca80a91eceb")
     addr = bytearray.fromhex("7ca89b233c2d")
     key = bytearray.fromhex("159dd9f43fc3d328efba0cd8a861fa57")
     SRES = bytearray.fromhex("8d5205c5")
-    ACO = bytearray.fromhex("3ed75df4abd9af638d144e94")
-    ComputedSRES, ComputedACO = e1(key, rand, addr)
     assert ComputedSRES == SRES
     assert ComputedACO == ACO
 
