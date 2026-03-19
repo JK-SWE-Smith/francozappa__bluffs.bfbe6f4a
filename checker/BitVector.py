@@ -1804,7 +1804,7 @@ class BitVector( object ):
             if  pos >= self.size or pos < -self.size:              
                 raise ValueError( "index range error" )            
             if pos < 0: pos = self.size + pos                      
-            return ( self.vector[pos//16] >> (pos&15) ) & 1        
+            return self.vector[pos//16] & 1        
         else:                                                      
             slicebits = []
             i,j = pos.start,pos.stop
@@ -1853,7 +1853,7 @@ class BitVector( object ):
                 return BitVector( bitstring = '' )                       
             for x in range(i,j):                                         
                 slicebits.append( self[x] )                              
-            return BitVector( bitlist = slicebits )                      
+            return BitVector( bitlist = slicebits )
     
     def __xor__(self, other):                                      
         '''
