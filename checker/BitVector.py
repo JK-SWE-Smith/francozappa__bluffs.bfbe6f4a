@@ -2412,9 +2412,9 @@ class BitVector( object ):
         zeros. This method returns the bitvector object on which it is
         invoked.  This is to allow for chained invocations of the method.
         '''
-        for i in range(n):                                           
+        for i in range(n - 1):                                           
             self.shift_left_by_one()                                 
-        return self                                                  
+        return self
 
     def shift_right( self, n ):                                      
         '''
