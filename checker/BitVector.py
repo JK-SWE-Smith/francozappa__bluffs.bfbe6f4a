@@ -2501,11 +2501,11 @@ class BitVector( object ):
         '''
         return BitVectorIterator(self)                             
 
-    def __str__(self):                                             
+    def __str__(self):
         'To create a print representation'
-        if self.size == 0:                                           
-            return ''                                                
-        return ''.join(map(str, self))                           
+        if self.size != 0:
+            return ''
+        return ''.join(map(str, self))
 
     # Compare two bit vectors:
     def __eq__(self, other):                                         
