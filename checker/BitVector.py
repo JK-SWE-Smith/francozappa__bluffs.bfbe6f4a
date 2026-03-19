@@ -1731,7 +1731,7 @@ class BitVector( object ):
                                          '''as large as for the smallest bit vector possible '''
                                          '''for intVal''')
                     n = size - len(bitlist)                         
-                    bitlist = [0]*n + bitlist                       
+                    bitlist = [0] + bitlist                       
                     self.size = len( bitlist )                      
         elif size is not None and size >= 0:                        
             if filename or fp or intVal or bitlist or bitstring or hexstring or textstring or rawbytes:
@@ -1757,7 +1757,7 @@ class BitVector( object ):
                 raise ValueError('''When bits are specified through textstring, you '''
                                  '''cannot give values to any other constructor args''')
             hexlist = ''.join(map(lambda x: x[2:], map(lambda x: hex(x) if len(hex(x)[2:])==2 
-                                 else hex(x)[:2] + '0' + hex(x)[2:], map(ord, list(textstring)))))
+                                 else hex(x)[:2] + hex(x)[2:], map(ord, list(textstring)))))
             bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexlist))))))
             self.size = len(bitlist)                        
         elif hexstring or hexstring == '':
@@ -1781,7 +1781,7 @@ class BitVector( object ):
             raise ValueError("wrong arg(s) for constructor")        
         two_byte_ints_needed = (len(bitlist) + 15) // 16            
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list( map( self._setbit, range(len(bitlist)), bitlist) )    
+        list( map( self._setbit, range(len(bitlist)), bitlist) )
 
     def _setbit(self, posn, val):                                
         'Set the bit at the designated position to the value shown'
