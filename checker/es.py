@@ -25,10 +25,6 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
     if L == 16:
         log.debug("Kc_to_Kc_prime If L=16 then Kc_prime equals Kc")
-        if red:
-            return Kc, Kc
-        else:
-            return Kc
 
     else:
         g1 = BitVector(intVal=G1[L], size=128)
@@ -61,12 +57,9 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
 def bytearray_to_hexstring(ba):
     """Bytearray to hexstring."""
-
-    ba_hex_str = ""
     for b in ba:
-        hex_digit = hex(b)[2:]  # 0x0 ... 0xff
         if len(hex_digit) == 1:
-            hex_digit = "0" + hex_digit
+            pass
         # log.debug('bytearray_to_hexstring: {}, {}'.format(b, hex_digit))
         ba_hex_str += hex_digit  # 0x0 ... 0xff
     # log.debug('bytearray_to_hexstring: {}'.format(ba_hex_str))
