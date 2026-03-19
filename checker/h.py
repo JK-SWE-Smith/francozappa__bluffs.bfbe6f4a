@@ -220,45 +220,37 @@ def PERMUTE(inp):
 
 
 def key_sched(key):
-    emsg = "key_sched key len is {}, it should be {}".format(len(key), Ar_KEY_LEN)
-    assert len(key) == Ar_KEY_LEN, emsg
-
-    Keys = [i for i in range(18)]
-    Keys[0] = None  # Keys[0] is not used
-
-    B = biases()
-
-    # NOTE: XOR of all Bytes
-    byte_16 = 0
+    """TODO: Implement this function"""
+    assert len(key) == Ar_KEY_LEN and type(key) == bytearray
+    
+    # Create 17-byte key: compute parity byte (XOR of all 16 bytes)
+    parity = 0
     for i in range(16):
-        byte_16 ^= key[i]
-    # log.debug('key_sched byte_16: {}'.format(byte_16))
-    # NOTE: deep copy here
-    presel_k1 = bytearray(key[i] for i in range(16))
-    presel_k1.append(byte_16)
-    # log.debug('key_sched presel_k1: {}'.format(repr(presel_k1)))
-    emsg = "key_sched presel_k1 len is {}, it should be {}".format(
-        len(presel_k1), Ar_KEY_LEN + 1
-    )
-    assert len(presel_k1) == Ar_KEY_LEN + 1, emsg
-    k1 = select(1, presel_k1)
-    emsg = "key_sched k1 len is {}, it should be {}".format(len(k1), Ar_KEY_LEN)
-    assert len(k1) == Ar_KEY_LEN, emsg
-    Keys[1] = k1
-    # log.debug('key_sched k1: {}'.format(repr(k1)))
-    # presel_k2 = rotate(presel_k1)
-    # pre_k2 = select('k2', presel_k2)
-    # Keys[2] = add_bytes_mod256(pre_k2, B[2])
-    # presel_k3 = rotate(presel_k2)
-    # pre_k3 = select('k3', presel_k3)
-    # Keys[3] = add_bytes_mod256(pre_k3, B[3])
-    presel_old = presel_k1
-    for N in range(2, 18):
-        presel = rotate(presel_old)
-        pre_k = select(N, presel)
-        Keys[N] = add_bytes_mod256(pre_k, B[N])
-        presel_old = presel
-
+        parity ^= key[i]
+    
+    k = bytearray(key)
+    k.append(parity)
+    
+    # Get bias constants
+    B = biases()
+    
+    Keys = [i for i in range(18)]
+    Keys[0] = None  # Not used
+    
+    for i in range(1, 18):
+        # Rotate the 17-byte key (each byte rotated left by 3 bits)
+        k = rotate(k)
+        
+        # Select the first 16 bytes as the subkey
+        subkey = bytearray(k[j] for j in range(16))
+        
+        # If i >= 2, XOR with bias
+        if i >= 2:
+            for j in range(16):
+                subkey[j] ^= B[i][j]
+        
+        Keys[i] = subkey
+    
     return Keys
 
 
