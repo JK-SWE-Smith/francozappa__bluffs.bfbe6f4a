@@ -34,33 +34,24 @@ def H(K, I_one, I_two, L):
     Returns Keys, Ar, KeysPrime, ArPrime, Out
 
     """
-    assert len(K) == Ar_KEY_LEN and type(K) == bytearray
-    assert len(I_one) == Ar_KEY_LEN and type(I_one) == bytearray
-    assert (len(I_two) == COF_LEN or len(I_two) == BTADD_LEN) and type(
-        I_two
-    ) == bytearray
-
-    log.debug("H(K, I_one, I_two, {})".format(L))
-
+    # Generate subkeys from K
     Keys = key_sched(K)
+    
+    # Expand I_one to 16 bytes and compute Ar (is_prime=False)
+    E_I_one = E(I_one, L)
+    Ar = Ar_rounds(Keys, E_I_one, is_prime=False)
+    
+    # Transform K to K_tilda and generate subkeys for ArPrime
     K_tilda = K_to_K_tilda(K)
     KeysPrime = key_sched(K_tilda)
-
-    I_two_ext = E(I_two, L)
-    log.debug("H I_two    : {}".format(repr(I_two)))
-    log.debug("H I_two_ext: {}".format(repr(I_two_ext)))
-
-    Ar = Ar_rounds(Keys, I_one, is_prime=False)
-
-    pre_ar_prime_inp = xor_bytes(Ar[10], I_one)
-    log.debug("H pre_ar_prime_inp: {}".format(repr(pre_ar_prime_inp)))
-    ar_prime_inp = add_bytes_mod256(I_two_ext, pre_ar_prime_inp)
-    log.debug("H ar_prime_inp: {}".format(repr(ar_prime_inp)))
-    ArPrime = Ar_rounds(KeysPrime, ar_prime_inp, is_prime=True)
-
-    # NOTE: either Kc or SRES || ACO
-    Out = ArPrime[10]
-
+    
+    # Expand I_two to 16 bytes and compute ArPrime (is_prime=True)
+    E_I_two = E(I_two, L)
+    ArPrime = Ar_rounds(KeysPrime, E_I_two, is_prime=True)
+    
+    # XOR the final outputs from Ar and ArPrime
+    Out = xor_bytes(Ar[10], ArPrime[10])
+    
     return Keys, Ar, KeysPrime, ArPrime, Out
 
 
