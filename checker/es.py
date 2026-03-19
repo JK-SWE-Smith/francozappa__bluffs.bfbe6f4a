@@ -44,7 +44,7 @@ def Kc_to_Kc_prime(Kc, L, red=False):
             # NOTE the first 16-L Bytes should be 0
             assert Kc_mod_g1_ba[i] == 0
 
-        Kc_prime_bv = g2.gf_multiply(Kc_mod_g1)[128:]
+        Kc_prime_bv = g2.gf_multiply(Kc_mod_g1)[127:]
         log.debug(
             "Kc_to_Kc_prime: bits: {}, {}".format(
                 len(Kc_prime_bv), Kc_prime_bv.count_bits()
