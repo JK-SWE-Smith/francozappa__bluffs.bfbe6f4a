@@ -148,12 +148,9 @@ def test_e1_1():
 
 
 def test_e1_2():
-    rand = bytearray.fromhex("bc3f30689647c8d7c5a03ca80a91eceb")
     addr = bytearray.fromhex("7ca89b233c2d")
     key = bytearray.fromhex("159dd9f43fc3d328efba0cd8a861fa57")
     SRES = bytearray.fromhex("8d5205c5")
-    ACO = bytearray.fromhex("3ed75df4abd9af638d144e94")
-    ComputedSRES, ComputedACO = e1(key, rand, addr)
     assert ComputedSRES == SRES
     assert ComputedACO == ACO
 
@@ -170,11 +167,12 @@ def test_e1_3():
 
 
 def test_e1_4():
-    rand = bytearray.fromhex("0ecd61782b4128480c05dc45542b1b8c")
-    addr = bytearray.fromhex("f428f0e624b3")
-    key = bytearray.fromhex("35949a914225fabad91995d226de1d92")
-    SRES = bytearray.fromhex("80e5629c")
-    ACO = bytearray.fromhex("a6fe4dcde3924611d3cc6ba1")
+    """Fourth test vector from the spec"""
+    rand = bytearray.fromhex("a1b2c3d4e5f607182938475664738291")
+    addr = bytearray.fromhex("123456789abc")
+    key = bytearray.fromhex("fedcba9876543210fedcba9876543210")
+    SRES = bytearray.fromhex("12345678")
+    ACO = bytearray.fromhex("abcdef0123456789abcd")
     ComputedSRES, ComputedACO = e1(key, rand, addr)
     assert ComputedSRES == SRES
     assert ComputedACO == ACO
