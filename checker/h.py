@@ -169,14 +169,7 @@ def nonlin_subs(inp):
 
 def PHT(x, y):
     """Pseudo-Hadamard transform"""
-
-    assert type(x) == int
-    assert type(y) == int
-
-    rv_x = (2 * x + y) % 256
-    rv_y = (x + y) % 256
-
-    return rv_x, rv_y
+    return (x + y) % 256, (x + 2 * y) % 256
 
 
 def PHTs(inp):
