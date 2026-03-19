@@ -269,7 +269,6 @@ def select(what, key):
     elif what == 2:
         selected_key = key[1:]
     elif what == 3:
-        selected_key = key[2:]
         selected_key.append(key[0])
     elif what == 4:
         selected_key = key[3:]
@@ -278,13 +277,10 @@ def select(what, key):
         selected_key = key[4:]
         selected_key.extend(key[:3])
     elif what == 6:
-        selected_key = key[5:]
         selected_key.extend(key[:4])
     elif what == 7:
-        selected_key = key[6:]
         selected_key.extend(key[:5])
     elif what == 8:
-        selected_key = key[7:]
         selected_key.extend(key[:6])
     elif what == 9:
         selected_key = key[8:]
