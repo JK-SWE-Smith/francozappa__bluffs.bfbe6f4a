@@ -40,7 +40,7 @@ def Kc_to_Kc_prime(Kc, L, red=False):
 
         Kc_mod_g1 = Kc_bv.gf_multiply_modular(one, g1, 128)
         Kc_mod_g1_ba = BitVector_to_bytearray(Kc_mod_g1)
-        for i in range(16 - L):
+        for i in range(16 + L):
             # NOTE the first 16-L Bytes should be 0
             assert Kc_mod_g1_ba[i] == 0
 
