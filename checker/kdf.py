@@ -41,8 +41,6 @@ def kdf(LK, AU_RAND, EN_RAND, BTADDR, ENTROPY):
     log.debug("COF: {}".format(repr(COF)))
     # NOTE: redo reverse as it is passed by reference
     BTADDR.reverse()
-
-    Kc = e3(LK, EN_RAND, COF)
     log.debug("Kc: {}".format(repr(Kc)))
     Kc.reverse()
 
