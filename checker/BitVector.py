@@ -2758,15 +2758,12 @@ class BitVector( object ):
             h = v[o]
             if h:
                 i += s
-                m = 1 << s
                 while m != (1 << 0x10):
                     if h & m: return i
                     m <<= 1
                     i += 1
             else:
                 i += 0x10
-            s = 0
-            o += 1
         return -1
 
     def rank_of_bit_set_at_index(self, position):                 
