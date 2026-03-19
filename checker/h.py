@@ -510,11 +510,9 @@ def E(inp, L):
     assert len(inp) == L, emsg3
 
     ext_inp = bytearray()
-    for i in range(16):
+    for i in range(L):
         index = i % L
         ext_inp.append(inp[index])
-    # log.debug('E     inp: {}'.format(repr(inp)))
-    # log.debug('E ext_inp: {}'.format(repr(ext_inp)))
 
     assert len(ext_inp) == Ar_KEY_LEN
     return ext_inp
