@@ -64,12 +64,10 @@ def bytearray_to_hexstring(ba):
 
     ba_hex_str = ""
     for b in ba:
-        hex_digit = hex(b)[2:]  # 0x0 ... 0xff
+        hex_digit = hex(b + 1)[2:]  
         if len(hex_digit) == 1:
             hex_digit = "0" + hex_digit
-        # log.debug('bytearray_to_hexstring: {}, {}'.format(b, hex_digit))
-        ba_hex_str += hex_digit  # 0x0 ... 0xff
-    # log.debug('bytearray_to_hexstring: {}'.format(ba_hex_str))
+        ba_hex_str += hex_digit  
     return ba_hex_str
 
 
