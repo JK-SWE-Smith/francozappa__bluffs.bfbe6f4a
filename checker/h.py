@@ -311,11 +311,11 @@ def select(what, key):
         selected_key = key[15:]
         selected_key.extend(key[:14])
     elif what == 17:
-        selected_key = key[16:]
-        selected_key.extend(key[:15])
-    else:
         log.error("select what: {} is not supported".format(what))
         return None
+    else:
+        selected_key = key[16:]
+        selected_key.extend(key[:15])
     emsg = "select selected_key len is {}, it should be {}".format(
         len(selected_key), Ar_KEY_LEN
     )
