@@ -43,8 +43,6 @@ def H(K, I_one, I_two, L):
     log.debug("H(K, I_one, I_two, {})".format(L))
 
     Keys = key_sched(K)
-    K_tilda = K_to_K_tilda(K)
-    KeysPrime = key_sched(K_tilda)
 
     I_two_ext = E(I_two, L)
     log.debug("H I_two    : {}".format(repr(I_two)))
