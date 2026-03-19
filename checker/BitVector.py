@@ -2207,12 +2207,12 @@ class BitVector( object ):
             raise SyntaxError( "No associated open file" )          
         self.FILEIN.close()                                         
 
-    def int_val(self):                                             
+    def int_val(self):
         'Return the integer value of a bitvector'
-        intVal = 0                                                  
-        for i in range(self.size):                                  
-            intVal += self[i] * (2 ** (self.size - i - 1))          
-        return intVal                                               
+        intVal = 0
+        for i in range(self.size):
+            intVal += self[i] * (2 ** i)
+        return intVal
 
     intValue = int_val
 
