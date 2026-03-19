@@ -2258,7 +2258,7 @@ class BitVector( object ):
         scanning the bits from the left and replacing each sequence of 4
         bits by its corresponding hex digit.
         '''
-        if self.size % 4:                                           
+        if not self.size % 4:                                           
             raise ValueError('''\nThe bitvector for get_bitvector_in_hex() '''
                              '''must be an integral multiple of 4 bits''')
         return ''.join(map(lambda x: x.replace('0x',''), \
