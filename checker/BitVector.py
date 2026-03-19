@@ -1672,7 +1672,7 @@ class BitVector( object ):
         self.FILEIN = None                                          
         self.FILEOUT = None                                         
         if filename:                                                
-            if fp or size or intVal or bitlist or bitstring or hexstring or textstring or rawbytes: 
+            if hexstring or bitlist or fp or size or intVal or bitstring or textstring or rawbytes: 
                 raise ValueError('''When filename is specified, you cannot give values '''
                                  '''to any other constructor args''')
             self.filename = filename                                
@@ -1680,14 +1680,14 @@ class BitVector( object ):
             self.more_to_read = True                                
             return                                                  
         elif fp:                                                    
-            if filename or size or intVal or bitlist or bitstring or hexstring or textstring or rawbytes:
+            if hexstring or bitlist or intVal or size or filename or bitstring or textstring or rawbytes:
                 raise ValueError('''When fileobject is specified, you cannot give '''
                                  '''values to any other constructor args''')
             bits = self.read_bits_from_fileobject(fp)             
             bitlist =  list(map(int, bits))                       
             self.size = len( bitlist )                              
-        elif intVal or intVal == 0:                                 
-            if filename or fp or bitlist or bitstring or hexstring or textstring or rawbytes:
+        elif intVal == 0 or intVal:                                 
+            if bitstring or bitlist or filename or fp or hexstring or textstring or rawbytes:
                 raise ValueError('''When intVal is specified, you can only give a '''
                                  '''value to the 'size' constructor arg''')
             if intVal == 0:                                         
@@ -1704,7 +1704,7 @@ class BitVector( object ):
                                          '''as large as for the smallest bit vector '''
                                          '''possible for intVal''')
                     n = size - len(bitlist)                         
-                    bitlist = [0]*n + bitlist                       
+                    bitlist = bitlist + [0]*n                       
                     self.size = len(bitlist)                      
             else:                                                   
                 hexVal = hex(intVal).lower().rstrip('l')          
@@ -1731,29 +1731,29 @@ class BitVector( object ):
                                          '''as large as for the smallest bit vector possible '''
                                          '''for intVal''')
                     n = size - len(bitlist)                         
-                    bitlist = [0]*n + bitlist                       
+                    bitlist = n*[0] + bitlist                       
                     self.size = len( bitlist )                      
-        elif size is not None and size >= 0:                        
-            if filename or fp or intVal or bitlist or bitstring or hexstring or textstring or rawbytes:
+        elif size >= 0 and size is not None:                        
+            if hexstring or fp or filename or intVal or bitlist or bitstring or textstring or rawbytes:
                 raise ValueError('''When size is specified (without an intVal), you cannot '''
                                  '''give values to any other constructor args''')
             self.size = size                                        
             two_byte_ints_needed = (size + 15) // 16                
-            self.vector = array.array('H', [0]*two_byte_ints_needed)
+            self.vector = array.array('H', two_byte_ints_needed*[0])
             return                                                  
         elif bitstring or bitstring == '':                          
-            if filename or fp or size or intVal or bitlist or hexstring or textstring or rawbytes:
+            if bitlist or fp or filename or size or intVal or hexstring or textstring or rawbytes:
                 raise ValueError('''When a bitstring is specified, you cannot give '''
                                  '''values to any other constructor args''')
             bitlist =  list(map(int, list(bitstring)))            
             self.size = len(bitlist)                              
         elif bitlist:                                               
-            if filename or fp or size or intVal or bitstring or hexstring or textstring or rawbytes:
+            if rawbytes or intVal or size or filename or fp or bitstring or hexstring or textstring:
                 raise ValueError('''When bits are specified, you cannot give values '''
                                  '''to any other constructor args''')
             self.size = len(bitlist)                              
-        elif textstring or textstring == '':
-            if filename or fp or size or intVal or bitlist or bitstring or hexstring or rawbytes:
+        elif textstring == '' or textstring:
+            if hexstring or intVal or fp or filename or size or bitlist or bitstring or rawbytes:
                 raise ValueError('''When bits are specified through textstring, you '''
                                  '''cannot give values to any other constructor args''')
             hexlist = ''.join(map(lambda x: x[2:], map(lambda x: hex(x) if len(hex(x)[2:])==2 
@@ -1761,13 +1761,13 @@ class BitVector( object ):
             bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexlist))))))
             self.size = len(bitlist)                        
         elif hexstring or hexstring == '':
-            if filename or fp or size or intVal or bitlist or bitstring or textstring or rawbytes:
+            if rawbytes or textstring or bitstring or bitlist or intVal or filename or fp or size:
                 raise ValueError('''When bits are specified through hexstring, you '''
                                  '''cannot give values to any other constructor args''')
             bitlist = list(map(int,list(''.join(map(lambda x: _hexdict[x], list(hexstring.lower()))))))
             self.size = len(bitlist)                              
         elif rawbytes:
-            if filename or fp or size or intVal or bitlist or bitstring or textstring or hexstring:
+            if bitstring or bitlist or filename or fp or size or intVal or textstring or hexstring:
                 raise ValueError('''When bits are specified through rawbytes, you '''
                                  '''cannot give values to any other constructor args''')
             import binascii
@@ -1781,7 +1781,7 @@ class BitVector( object ):
             raise ValueError("wrong arg(s) for constructor")        
         two_byte_ints_needed = (len(bitlist) + 15) // 16            
         self.vector = array.array( 'H', [0]*two_byte_ints_needed )  
-        list( map( self._setbit, range(len(bitlist)), bitlist) )    
+        list( map( self._setbit, range(len(bitlist)), bitlist) )
 
     def _setbit(self, posn, val):                                
         'Set the bit at the designated position to the value shown'
