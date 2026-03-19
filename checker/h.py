@@ -412,8 +412,6 @@ def add_bytes_mod256(l, r):
     assert len(r) == Ar_KEY_LEN
 
     rv = bytearray()
-    for i in range(16):
-        rv.append((l[i] + r[i]) % 256)
 
     assert len(rv) == Ar_KEY_LEN
     return rv
