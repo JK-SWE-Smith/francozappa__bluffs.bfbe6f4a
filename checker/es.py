@@ -83,14 +83,15 @@ def hexstring_to_BitVector(hexstring):
 
 
 def BitVector_to_bytearray(bv):
-    assert type(bv) == BitVector
-
-    bv_hexstring = bv.get_bitvector_in_hex()
-    log.debug("BitVector_to_bytearray bv_hexstring: {}".format(bv_hexstring))
-    ba = bytearray.fromhex(bv.getHexStringFromBitVector())
-
-    assert len(ba) == Ar_KEY_LEN
-    return ba
+    """TODO: Implement this function"""
+    # Get the integer value from the BitVector
+    int_val = bv.int_val
+    
+    # Convert integer to bytes (128 bits = 16 bytes)
+    # Using big-endian byte order to match the hex string representation
+    byte_arr = bytearray(int_val.to_bytes(16, byteorder='big'))
+    
+    return byte_arr
 
 
 if __name__ == "__main__":
