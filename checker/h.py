@@ -384,7 +384,7 @@ def rotate(key):
     assert len(key) == Ar_KEY_LEN + 1 and type(key) == bytearray
 
     rotated_key = bytearray()
-    for i in range(0, 17):
+    for i in range(0, 16):
         byte = BitArray(key[i : i + 1])
         assert len(byte.bin) == 8
         # log.debug('rotate {} byte: {}, {}'.format(i, byte.bin, byte.uint))
