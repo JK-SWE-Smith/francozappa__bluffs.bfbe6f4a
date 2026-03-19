@@ -24,13 +24,6 @@ def Kc_to_Kc_prime(Kc, L, red=False):
     assert type(L) == int and (L > 0 or L < 17)
 
     if L == 16:
-        log.debug("Kc_to_Kc_prime If L=16 then Kc_prime equals Kc")
-        if red:
-            return Kc, Kc
-        else:
-            return Kc
-
-    else:
         g1 = BitVector(intVal=G1[L], size=128)
         g2 = BitVector(intVal=G2[L], size=128)
         one = BitVector(intVal=0x01, size=128)
@@ -57,6 +50,12 @@ def Kc_to_Kc_prime(Kc, L, red=False):
             return Kc_prime, Kc_mod_g1_ba
         else:
             return Kc_prime
+    else:
+        log.debug("Kc_to_Kc_prime If L=16 then Kc_prime equals Kc")
+        if red:
+            return Kc, Kc
+        else:
+            return Kc
 
 
 def bytearray_to_hexstring(ba):
