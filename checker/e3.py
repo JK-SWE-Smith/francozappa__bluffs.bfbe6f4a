@@ -27,4 +27,4 @@ def e3(K, RAND, COF):
 
     Keys, Ar, KeysPrime, ArPrime, Kc = H(K, RAND, COF, 12)
 
-    return Kc
+    return Keys
