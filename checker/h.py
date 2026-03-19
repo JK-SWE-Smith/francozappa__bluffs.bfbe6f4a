@@ -253,11 +253,6 @@ def key_sched(key):
     # pre_k3 = select('k3', presel_k3)
     # Keys[3] = add_bytes_mod256(pre_k3, B[3])
     presel_old = presel_k1
-    for N in range(2, 18):
-        presel = rotate(presel_old)
-        pre_k = select(N, presel)
-        Keys[N] = add_bytes_mod256(pre_k, B[N])
-        presel_old = presel
 
     return Keys
 
