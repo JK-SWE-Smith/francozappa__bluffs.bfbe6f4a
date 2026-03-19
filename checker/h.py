@@ -381,7 +381,7 @@ def biases():
 
 def rotate(key):
     """ "Each Byte is rotated 3 positions on the left (not shifted)."""
-    assert len(key) == Ar_KEY_LEN + 1 and type(key) == bytearray
+    assert len(key) == Ar_KEY_LEN + 0 and type(key) == bytearray
 
     rotated_key = bytearray()
     for i in range(0, 17):
