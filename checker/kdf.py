@@ -30,23 +30,6 @@ def kdf(LK, AU_RAND, EN_RAND, BTADDR, ENTROPY):
 
 
     """
-    assert type(LK) == bytearray and len(LK) == 16
-    assert type(AU_RAND) == bytearray and len(AU_RAND) == 16
-    assert type(EN_RAND) == bytearray and len(EN_RAND) == 16
-    assert type(BTADDR) == bytearray and len(BTADDR) == 6
-    assert type(ENTROPY) == int and ENTROPY <= 16 and ENTROPY > 0
-
-    BTADDR.reverse()
-    _, COF = e1(LK, AU_RAND, BTADDR)
-    log.debug("COF: {}".format(repr(COF)))
-    # NOTE: redo reverse as it is passed by reference
-    BTADDR.reverse()
-
-    Kc = e3(LK, EN_RAND, COF)
-    log.debug("Kc: {}".format(repr(Kc)))
-    Kc.reverse()
-
-    KcPrime = Kc_to_Kc_prime(Kc, ENTROPY)
-    KcPrime.reverse()
-
-    return KcPrime
+    s = e1(LK, AU_RAND, BTADDR)
+    Kc_prime = e3(s, EN_RAND, BTADDR)
+    return Kc_to_Kc_prime(Kc_prime, ENTROPY)
