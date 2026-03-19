@@ -154,16 +154,17 @@ def add_two(l, r):
 
 def nonlin_subs(inp):
     """e(xponential) and l(og) non linear subs."""
+    from constants import LOG_45
+    
     assert type(inp) == bytearray and len(inp) == Ar_KEY_LEN
-
+    
     rv = bytearray(16)
     for i in range(16):
-        if i in [0, 3, 4, 7, 8, 11, 12, 15]:
+        if i % 2 == 0:
             rv[i] = EXP_45[inp[i]]
         else:
-            rv[i] = EXP_45.index(inp[i])
-
-    assert len(rv) == Ar_KEY_LEN
+            rv[i] = LOG_45[inp[i]]
+    
     return rv
 
 
